@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPEGLOBAL RL | Portal del Asociado</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        coopgreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#1a9e3f',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        coopnavy: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1e3a8a',
+                            800: '#172e66',
+                            900: '#0f204a',
+                            950: '#091430',
+                        },
+                        cream: {
+                            50: '#faf7f3',
+                            100: '#f4efe9',
+                            200: '#e8e0d5',
+                            300: '#d7cab9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f4efe9; }
+        ::-webkit-scrollbar-thumb { background: #c5b8a7; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #172e66; }
+
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-item.active .accordion-content { max-height: 320px; }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+
+        /* Diagonal accent inspired by COPEGLOBAL RL brand banner */
+        .diag-green-corner {
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+        .diag-hero-stripe {
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-slate-800 antialiased font-sans selection:bg-coopgreen-200 selection:text-coopnavy-900">
+
+    <!-- ==================== LOGIN GATE SCREEN ==================== -->
+    <div id="login-screen" class="min-h-screen w-full flex flex-col lg:flex-row bg-cream-50">
+        <!-- Left Brand Panel (Inspired by COPEGLOBAL RL image) -->
+        <div class="lg:w-1/2 bg-cream-100 text-coopnavy-900 p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-cream-200">
+            <!-- Top-left diagonal green shape -->
+            <div class="diag-green-corner bg-coopgreen-600 w-44 h-44 sm:w-64 sm:h-64 absolute top-0 left-0 pointer-events-none shadow-lg"></div>
+            <!-- Subtle bottom-right navy accent -->
+            <div class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-coopnavy-800/5 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-start lg:items-center lg:text-center mt-8 lg:mt-6">
+                <!-- Stylized SVG Logo COPEGLOBAL RL -->
+                <div class="mb-6 bg-white/70 backdrop-blur-sm p-5 rounded-3xl shadow-sm border border-cream-200">
+                    <svg viewBox="0 0 280 210" class="w-56 sm:w-64 h-auto mx-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo COPEGLOBAL RL">
+                        <!-- Outer Green Circle / Globe -->
+                        <circle cx="140" cy="76" r="62" fill="none" stroke="#1a9e3f" stroke-width="10"/>
+                        <!-- Globe Meridian Lines (Navy Blue) -->
+                        <path d="M 140 14 A 34 62 0 0 0 112 126" fill="none" stroke="#172e66" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M 140 14 A 34 62 0 0 1 168 126" fill="none" stroke="#172e66" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M 85 98 Q 140 114 195 98" fill="none" stroke="#172e66" stroke-width="6.5" stroke-linecap="round"/>
+                        <!-- Stylized Human Figure (Navy Blue arms & torso) -->
+                        <path d="M 88 60 Q 118 82 140 82 Q 162 82 192 60 Q 162 96 150 116 L 146 135 L 134 135 L 130 116 Q 118 96 88 60 Z" fill="#172e66"/>
+                        <!-- Human Head (Vibrant Green) -->
+                        <circle cx="140" cy="52" r="14" fill="#1a9e3f"/>
+                        <!-- Wordmark: COPEGLOBAL RL -->
+                        <text x="140" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="33" letter-spacing="0.5">
+                            <tspan fill="#1a9e3f">COPE</tspan><tspan fill="#172e66">GLOBAL</tspan><tspan fill="#1a9e3f" font-size="13" font-weight="800" dx="3">RL</tspan>
+                        </text>
+                        <!-- Tagline -->
+                        <text x="140" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.8" fill="#0f204a">
+                            SOLUCIONES QUE TRASCIENDEN FRONTERAS
+                        </text>
+                    </svg>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight text-coopnavy-900 mb-4 max-w-md">
+                    Tu bienestar financiero, <span class="text-coopgreen-600">sin fronteras.</span>
+                </h1>
+                <p id="login-hero-msg" class="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
+                    Accede a tu portal de asociado para consultar tus saldos, revisar movimientos, agendar citas presenciales o virtuales y conocer nuestros beneficios exclusivos.
+                </p>
+            </div>
+
+            <div class="relative z-10 mt-10 pt-6 border-t border-cream-200 flex flex-wrap lg:justify-center gap-5 text-xs font-semibold text-coopnavy-800">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-coopgreen-600"></i><span>Acceso Seguro</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-coopgreen-600"></i><span>Disponible 24/7</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-fire text-amber-500"></i><span>Firebase En Vivo</span></div>
+            </div>
+        </div>
+
+        <!-- Right Login Form Panel -->
+        <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16 bg-gradient-to-br from-coopnavy-900 via-coopnavy-800 to-coopnavy-950 relative overflow-hidden">
+            <!-- Diagonal subtle green overlay -->
+            <div class="absolute bottom-0 right-0 w-72 h-72 bg-coopgreen-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="w-full max-w-md bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border border-white/20 relative z-10">
+                <div class="mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coopgreen-50 text-coopgreen-700 text-xs font-bold mb-4 border border-coopgreen-200">
+                        <i class="fa-solid fa-circle-check"></i> Portal del Asociado
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-coopnavy-900">Bienvenido de nuevo</h2>
+                    <p class="text-slate-500 text-sm mt-2">
+                        Ingresa tu correo electrónico para acceder de forma inmediata a tu espacio personal.
+                    </p>
+                </div>
+
+                <form id="login-form" class="space-y-5" novalidate>
+                    <div>
+                        <label for="email-input" class="block text-sm font-semibold text-coopnavy-900 mb-2">Correo electrónico</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <input
+                                type="email"
+                                id="email-input"
+                                name="email"
+                                placeholder="ejemplo@correo.com"
+                                required
+                                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-200 bg-cream-50/70 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-coopgreen-500 focus:border-coopgreen-500 transition-all"
+                            />
+                        </div>
+                        <p id="email-error" class="text-rose-600 text-xs mt-2 hidden flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>Por favor ingresa un correo electrónico válido (ejemplo@dominio.com).</span>
+                        </p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 active:scale-[0.99] text-white font-bold shadow-lg shadow-coopgreen-600/30 transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>Ingresar al Portal</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        <i class="fa-solid fa-circle-info mr-1 text-coopnavy-700"></i>
+                        Modo de demostración: ingresa con <strong>cualquier correo válido</strong> sin contraseña (prueba <code class="bg-cream-100 px-1.5 py-0.5 rounded text-coopnavy-800 font-semibold">maria.lopez@correo.com</code> para ver saldos sincronizados).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+        
+        <!-- Desktop Sidebar (Deep Navy #0f204a + Green #22c55e accents) -->
+        <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-coopnavy-900 text-white fixed inset-y-0 left-0 z-30 shadow-xl">
+            <div class="p-5 flex items-center gap-3 border-b border-white/10">
+                <div class="w-11 h-11 rounded-2xl bg-cream-50 flex items-center justify-center shadow-inner shrink-0 p-1">
+                    <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="70" r="58" fill="none" stroke="#1a9e3f" stroke-width="11"/>
+                        <path d="M 70 12 A 32 58 0 0 0 44 116" fill="none" stroke="#172e66" stroke-width="7"/>
+                        <path d="M 70 12 A 32 58 0 0 1 96 116" fill="none" stroke="#172e66" stroke-width="7"/>
+                        <path d="M 20 90 Q 70 104 120 90" fill="none" stroke="#172e66" stroke-width="6.5"/>
+                        <path d="M 24 55 Q 50 75 70 75 Q 90 75 116 55 Q 90 88 79 108 L 75 125 L 65 125 L 61 108 Q 50 88 24 55 Z" fill="#172e66"/>
+                        <circle cx="70" cy="48" r="13" fill="#1a9e3f"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-base font-black leading-none tracking-tight" data-brand-name>
+                        <span class="text-coopgreen-400">COPE</span><span class="text-white">GLOBAL</span> <span class="text-[10px] text-coopgreen-400">RL</span>
+                    </div>
+                    <div class="text-[10px] text-blue-200/80 mt-1 truncate" data-brand-tagline>Soluciones que trascienden fronteras</div>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+                <button data-view="dashboard" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-coopgreen-600 text-white shadow-md">
+                    <i class="fa-solid fa-house w-5 text-center"></i><span>Inicio</span>
+                </button>
+                <button data-view="balance" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-wallet w-5 text-center"></i><span>Mi Saldo y Movimientos</span>
+                </button>
+                <button data-view="appointments" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-regular fa-calendar-check w-5 text-center"></i><span>Agendar Cita</span>
+                </button>
+                <button data-view="services" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-layer-group w-5 text-center"></i><span>Beneficios y Servicios</span>
+                </button>
+                <button data-view="about" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-building-columns w-5 text-center"></i><span>Sobre la Cooperativa</span>
+                </button>
+                <button data-view="profile" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-regular fa-user w-5 text-center"></i><span>Mi Perfil / Ayuda</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3 mb-3">
+                    <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-coopgreen-500 text-coopnavy-950 font-extrabold flex items-center justify-center text-sm shrink-0">A</div>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-white truncate">Asociado Activo</div>
+                        <div id="sidebar-email" class="text-[11px] text-blue-200/80 truncate">correo@ejemplo.com</div>
+                    </div>
+                </div>
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-rose-600 text-xs font-semibold text-white transition-all">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Top Header -->
+        <header class="lg:hidden sticky top-0 z-30 bg-coopnavy-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-cream-50 flex items-center justify-center p-1">
+                    <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="70" r="58" fill="none" stroke="#1a9e3f" stroke-width="12"/>
+                        <path d="M 24 55 Q 50 75 70 75 Q 90 75 116 55 Q 90 88 79 108 L 75 125 L 65 125 L 61 108 Q 50 88 24 55 Z" fill="#172e66"/>
+                        <circle cx="70" cy="48" r="14" fill="#1a9e3f"/>
+                    </svg>
+                </div>
+                <span class="font-black text-sm tracking-tight" data-brand-name>
+                    <span class="text-coopgreen-400">COPE</span>GLOBAL <span class="text-[10px] text-coopgreen-400">RL</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="mobile-firebase-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400" title="Estado Firebase"></span>
+                <button onclick="navigateTo('profile')" class="w-8 h-8 rounded-full bg-coopgreen-500 text-coopnavy-950 font-extrabold text-xs flex items-center justify-center" id="mobile-avatar">A</button>
+                <button onclick="toggleMobileMenu()" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 z-40 bg-coopnavy-950/70 backdrop-blur-sm">
+            <div class="bg-coopnavy-900 text-white w-72 max-w-[85vw] h-full flex flex-col shadow-2xl">
+                <div class="p-5 flex items-center justify-between border-b border-white/10">
+                    <span class="font-bold text-lg">Menú Principal</span>
+                    <button onclick="toggleMobileMenu()" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+                    <button data-view="dashboard" class="nav-link-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-coopgreen-600 text-white"><i class="fa-solid fa-house w-5 text-center"></i> Inicio</button>
+                    <button data-view="balance" class="nav-link-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-solid fa-wallet w-5 text-center"></i> Mi Saldo y Movimientos</button>
+                    <button data-view="appointments" class="nav-link-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-regular fa-calendar-check w-5 text-center"></i> Agendar Cita</button>
+                    <button data-view="services" class="nav-link-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-solid fa-layer-group w-5 text-center"></i> Beneficios y Servicios</button>
+                    <button data-view="about" class="nav-link-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-solid fa-building-columns w-5 text-center"></i> Sobre la Cooperativa</button>
+                    <button data-view="profile" class="nav-link-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-regular fa-user w-5 text-center"></i> Mi Perfil / Ayuda</button>
+                </nav>
+                <div class="p-4 border-t border-white/10">
+                    <button onclick="logout()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 lg:ml-72 min-h-screen flex flex-col">
+            <!-- Desktop Top Bar -->
+            <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 sticky top-0 z-20">
+                <div>
+                    <h1 id="page-title" class="text-xl font-extrabold text-coopnavy-900">Panel Principal</h1>
+                    <p id="page-subtitle" class="text-xs text-slate-500">Resumen de tu cuenta y accesos rápidos</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="portal-firebase-badge" class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-3 py-1.5 text-xs font-semibold">
+                        <i class="fa-solid fa-fire"></i> Conectando...
+                    </span>
+                    <button onclick="navigateTo('appointments')" class="px-4 py-2 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white text-xs font-bold flex items-center gap-2 transition-all shadow-sm">
+                        <i class="fa-regular fa-calendar-plus"></i><span>Nueva Cita</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 lg:p-8 flex-1 max-w-7xl w-full mx-auto pb-24 lg:pb-10">
+
+                <!-- ========== VIEW: DASHBOARD ========== -->
+                <section id="view-dashboard" class="app-view fade-in space-y-6">
+                    <!-- Hero Banner with diagonal Navy/Green aesthetic -->
+                    <div id="portal-hero-banner" class="bg-gradient-to-r from-coopnavy-900 via-coopnavy-800 to-coopnavy-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-coopnavy-900/15 relative overflow-hidden">
+                        <div class="diag-hero-stripe bg-coopgreen-600/90 w-2/5 sm:w-1/3 absolute right-0 top-0 bottom-0 pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-coopgreen-300 text-xs font-semibold mb-3 border border-white/10">
+                                    <span class="w-2 h-2 rounded-full bg-coopgreen-400 animate-pulse"></span> Sesión activa
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold">¡Hola, <span id="welcome-user-name">Asociado</span>!</h2>
+                                <p class="text-blue-100/90 text-sm mt-1">
+                                    Conectado como: <span id="welcome-user-email" class="font-bold text-white">correo@ejemplo.com</span>
+                                </p>
+                                <p id="portal-hero-message" class="text-blue-100/85 text-xs mt-2.5 max-w-lg leading-relaxed"></p>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button onclick="navigateTo('appointments')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream-50 text-coopnavy-900 font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar-check text-coopgreen-600"></i> Agendar Cita
+                                </button>
+                                <button onclick="navigateTo('balance')" class="px-4 py-2.5 rounded-xl bg-coopnavy-900/60 hover:bg-coopnavy-900 text-white border border-white/25 font-semibold text-sm backdrop-blur-sm transition-all">
+                                    Ver Movimientos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Summary Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-coopgreen-50 text-coopgreen-600 flex items-center justify-center text-lg"><i class="fa-solid fa-wallet"></i></div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-coopgreen-50 text-coopgreen-700">+4.5% anual</span>
+                            </div>
+                            <div class="text-sm text-slate-500 font-medium">Ahorro Disponible</div>
+                            <div id="dash-savings" class="text-2xl sm:text-3xl font-extrabold text-coopnavy-900 mt-1">Q 18,450.75</div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span id="dash-account">Cuenta #004-89210</span>
+                                <button onclick="navigateTo('balance')" class="text-coopgreen-700 font-bold hover:underline">Detalles →</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-coopnavy-50 text-coopnavy-800 flex items-center justify-center text-lg"><i class="fa-solid fa-piggy-bank"></i></div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-coopnavy-50 text-coopnavy-800">Retenido</span>
+                            </div>
+                            <div class="text-sm text-slate-500 font-medium">Ahorro Aportaciones</div>
+                            <div id="dash-contrib" class="text-2xl sm:text-3xl font-extrabold text-coopnavy-900 mt-1">Q 6,200.00</div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span>Participación social</span>
+                                <button onclick="navigateTo('balance')" class="text-coopgreen-700 font-bold hover:underline">Detalles →</button>
+                            </div>
+                        </div>
+
+                        <div id="section-loans-card" class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm hover:shadow-md transition-shadow sm:col-span-2 lg:col-span-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Al día</span>
+                            </div>
+                            <div class="text-sm text-slate-500 font-medium">Préstamo Personal Activo</div>
+                            <div id="dash-loan" class="text-2xl sm:text-3xl font-extrabold text-coopnavy-900 mt-1">Q 12,500.00</div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span>Próximo pago: 05 Ene</span>
+                                <span class="text-coopnavy-900 font-bold">Q 1,150.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Grid: Quick Actions & Announcements -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div id="section-quick-actions" class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                            <h3 class="text-base font-bold text-coopnavy-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-bolt text-coopgreen-600"></i> Accesos Rápidos</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="navigateTo('appointments')" class="p-4 rounded-xl border border-cream-200 bg-cream-50 hover:bg-coopgreen-50 hover:border-coopgreen-300 transition-all text-left group">
+                                    <i class="fa-regular fa-calendar-plus text-coopgreen-600 text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-xs font-bold text-coopnavy-900">Pedir Cita</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Presencial o virtual</div>
+                                </button>
+                                <button onclick="navigateTo('balance')" class="p-4 rounded-xl border border-cream-200 bg-cream-50 hover:bg-coopgreen-50 hover:border-coopgreen-300 transition-all text-left group">
+                                    <i class="fa-solid fa-list-check text-coopnavy-800 text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-xs font-bold text-coopnavy-900">Movimientos</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Historial reciente</div>
+                                </button>
+                                <button onclick="navigateTo('services')" class="p-4 rounded-xl border border-cream-200 bg-cream-50 hover:bg-coopgreen-50 hover:border-coopgreen-300 transition-all text-left group">
+                                    <i class="fa-solid fa-hand-holding-dollar text-coopgreen-600 text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-xs font-bold text-coopnavy-900">Créditos</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Tasas preferenciales</div>
+                                </button>
+                                <button onclick="navigateTo('about')" class="p-4 rounded-xl border border-cream-200 bg-cream-50 hover:bg-coopgreen-50 hover:border-coopgreen-300 transition-all text-left group">
+                                    <i class="fa-solid fa-location-dot text-coopnavy-800 text-xl mb-2 group-hover:scale-110 transition-transform"></i>
+                                    <div class="text-xs font-bold text-coopnavy-900">Sucursales</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Horarios y dirección</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="section-announcements" class="lg:col-span-2 bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-bold text-coopnavy-900 flex items-center gap-2"><i class="fa-regular fa-bell text-coopgreen-600"></i> Avisos de la Cooperativa</h3>
+                                <span class="text-xs font-medium text-coopgreen-700 bg-coopgreen-50 px-2.5 py-0.5 rounded-full">En tiempo real</span>
+                            </div>
+                            <div id="portal-announcements-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: BALANCE & TRANSACTIONS ========== -->
+                <section id="view-balance" class="app-view hidden fade-in space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
+                            <span class="text-xs font-medium text-slate-500">Saldo Total en Ahorros</span>
+                            <div id="bal-total" class="text-2xl font-extrabold text-coopnavy-900 mt-1">Q 24,650.75</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
+                            <span class="text-xs font-medium text-slate-500">Disponible para Retiro</span>
+                            <div id="bal-savings" class="text-2xl font-extrabold text-coopgreen-600 mt-1">Q 18,450.75</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
+                            <span class="text-xs font-medium text-slate-500">Aportaciones (Retenido)</span>
+                            <div id="bal-contrib" class="text-2xl font-extrabold text-coopnavy-800 mt-1">Q 6,200.00</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
+                            <span class="text-xs font-medium text-slate-500">Intereses Ganados (2026)</span>
+                            <div class="text-2xl font-extrabold text-amber-600 mt-1">Q 1,284.40</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                            <div>
+                                <h3 class="text-base font-bold text-coopnavy-900">Evolución de Ahorros (Últimos 6 meses)</h3>
+                                <p class="text-xs text-slate-500">Crecimiento acumulado en Quetzales (Q)</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-coopgreen-700 bg-coopgreen-50 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-arrow-trend-up"></i> +14.2% semestre
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-6 gap-2 sm:gap-4 items-end h-44 pt-4 border-b border-cream-200">
+                            <div class="flex flex-col items-center h-full justify-end group"><span class="text-[10px] font-bold text-coopnavy-800 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">Q21.5k</span><div class="w-full max-w-[48px] bg-coopgreen-200 hover:bg-coopgreen-500 rounded-t-lg transition-all h-[68%]"></div><span class="text-xs text-slate-500 mt-2">Jul</span></div>
+                            <div class="flex flex-col items-center h-full justify-end group"><span class="text-[10px] font-bold text-coopnavy-800 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">Q22.1k</span><div class="w-full max-w-[48px] bg-coopgreen-300 hover:bg-coopgreen-500 rounded-t-lg transition-all h-[73%]"></div><span class="text-xs text-slate-500 mt-2">Ago</span></div>
+                            <div class="flex flex-col items-center h-full justify-end group"><span class="text-[10px] font-bold text-coopnavy-800 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">Q22.8k</span><div class="w-full max-w-[48px] bg-coopgreen-400 hover:bg-coopgreen-600 rounded-t-lg transition-all h-[79%]"></div><span class="text-xs text-slate-500 mt-2">Sep</span></div>
+                            <div class="flex flex-col items-center h-full justify-end group"><span class="text-[10px] font-bold text-coopnavy-800 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">Q23.4k</span><div class="w-full max-w-[48px] bg-coopgreen-500 hover:bg-coopgreen-600 rounded-t-lg transition-all h-[85%]"></div><span class="text-xs text-slate-500 mt-2">Oct</span></div>
+                            <div class="flex flex-col items-center h-full justify-end group"><span class="text-[10px] font-bold text-coopnavy-800 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">Q24.0k</span><div class="w-full max-w-[48px] bg-coopgreen-600 hover:bg-coopgreen-700 rounded-t-lg transition-all h-[92%]"></div><span class="text-xs text-slate-500 mt-2">Nov</span></div>
+                            <div class="flex flex-col items-center h-full justify-end group"><span class="text-[10px] font-extrabold text-coopnavy-900 mb-1">Q24.6k</span><div class="w-full max-w-[48px] bg-coopnavy-800 hover:bg-coopnavy-900 rounded-t-lg transition-all h-full"></div><span class="text-xs font-bold text-coopnavy-900 mt-2">Dic</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-cream-200 shadow-sm overflow-hidden">
+                        <div class="p-5 sm:p-6 border-b border-cream-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-base font-bold text-coopnavy-900">Movimientos Recientes</h3>
+                                <p class="text-xs text-slate-500">Filtra por tipo de operación o busca un concepto</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                    <input type="text" id="tx-search" placeholder="Buscar movimiento..." class="w-full sm:w-52 pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-cream-50/50 text-xs focus:outline-none focus:ring-2 focus:ring-coopgreen-500" />
+                                </div>
+                                <div class="flex flex-wrap gap-1.5" id="tx-filters">
+                                    <button data-filter="todos" class="tx-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-coopnavy-800 text-white transition-all">Todos</button>
+                                    <button data-filter="deposito" class="tx-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cream-100 text-slate-700 hover:bg-cream-200 transition-all">Depósitos</button>
+                                    <button data-filter="retiro" class="tx-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cream-100 text-slate-700 hover:bg-cream-200 transition-all">Retiros</button>
+                                    <button data-filter="prestamo" class="tx-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cream-100 text-slate-700 hover:bg-cream-200 transition-all">Préstamos</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-cream-50 text-coopnavy-900 text-xs uppercase tracking-wider border-b border-cream-200">
+                                        <th class="px-6 py-3.5 font-bold">Fecha</th>
+                                        <th class="px-6 py-3.5 font-bold">Descripción</th>
+                                        <th class="px-6 py-3.5 font-bold">Categoría</th>
+                                        <th class="px-6 py-3.5 font-bold text-right">Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tx-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: APPOINTMENTS ========== -->
+                <section id="view-appointments" class="app-view hidden fade-in space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+                            <h3 class="text-lg font-extrabold text-coopnavy-900 mb-1">Solicitar Nueva Cita</h3>
+                            <p class="text-xs text-slate-500 mb-6">Agenda una atención personalizada en sucursal o por videollamada.</p>
+
+                            <form id="appointment-form" class="space-y-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-coopnavy-900 mb-2">Tipo de trámite</label>
+                                    <select id="apt-type" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coopgreen-500">
+                                        <option value="Asesoría de préstamo">Asesoría de préstamo</option>
+                                        <option value="Apertura de cuenta">Apertura de cuenta</option>
+                                        <option value="Actualización de datos">Actualización de datos</option>
+                                        <option value="Atención al asociado">Atención al asociado</option>
+                                        <option value="Reclamos/Consultas">Reclamos / Consultas</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-coopnavy-900 mb-2">Modalidad o Sucursal</label>
+                                    <select id="apt-branch" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coopgreen-500">
+                                        <option value="Videollamada Virtual (Meet/Zoom)">Videollamada Virtual (Meet/Zoom)</option>
+                                        <option value="Agencia Central - Centro Histórico">Agencia Central - Centro Histórico</option>
+                                        <option value="Agencia Zona 3 - Plaza Los Altos">Agencia Zona 3 - Plaza Los Altos</option>
+                                        <option value="Agencia Interplaza">Agencia Interplaza</option>
+                                    </select>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-coopnavy-900 mb-2">Fecha preferida</label>
+                                        <input type="date" id="apt-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coopgreen-500" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-coopnavy-900 mb-2">Hora seleccionada</label>
+                                        <input type="text" id="apt-time" readonly placeholder="Selecciona un horario abajo" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-100 text-sm font-bold text-coopnavy-900 focus:outline-none" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-coopnavy-900 mb-2">Horarios disponibles</label>
+                                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="time-slots">
+                                        <button type="button" data-time="09:00 AM" class="time-slot-btn py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold hover:border-coopgreen-500 hover:bg-coopgreen-50 transition-all">09:00 AM</button>
+                                        <button type="button" data-time="10:00 AM" class="time-slot-btn py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold hover:border-coopgreen-500 hover:bg-coopgreen-50 transition-all">10:00 AM</button>
+                                        <button type="button" data-time="11:30 AM" class="time-slot-btn py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold hover:border-coopgreen-500 hover:bg-coopgreen-50 transition-all">11:30 AM</button>
+                                        <button type="button" data-time="02:00 PM" class="time-slot-btn py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold hover:border-coopgreen-500 hover:bg-coopgreen-50 transition-all">02:00 PM</button>
+                                        <button type="button" data-time="03:00 PM" class="time-slot-btn py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold hover:border-coopgreen-500 hover:bg-coopgreen-50 transition-all">03:00 PM</button>
+                                        <button type="button" data-time="04:15 PM" class="time-slot-btn py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold hover:border-coopgreen-500 hover:bg-coopgreen-50 transition-all">04:15 PM</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-coopnavy-900 mb-2">Notas adicionales (opcional)</label>
+                                    <textarea id="apt-notes" rows="2" placeholder="Describe brevemente tu consulta..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coopgreen-500"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white font-bold shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-regular fa-calendar-check"></i><span>Confirmar Cita</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-base font-bold text-coopnavy-900">Mis Citas Agendadas</h3>
+                                    <span id="apt-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-coopnavy-50 text-coopnavy-800">0</span>
+                                </div>
+                                <div id="appointments-list" class="space-y-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: SERVICES ========== -->
+                <section id="view-services" class="app-view hidden fade-in space-y-6">
+                    <div class="bg-gradient-to-r from-coopnavy-900 to-coopnavy-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+                        <div class="diag-hero-stripe bg-coopgreen-600/80 w-1/3 absolute right-0 top-0 bottom-0 pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <h2 class="text-xl sm:text-2xl font-extrabold">Beneficios y Servicios para Asociados</h2>
+                            <p class="text-blue-100/85 text-sm mt-1">Soluciones diseñadas para trascender fronteras y cumplir tus metas.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-coopgreen-50 text-coopgreen-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                                <h3 class="text-lg font-bold text-coopnavy-900">Créditos con Tasa Preferencial</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Financiamiento para vivienda, emprendimiento, vehículo o consolidación de deudas con plazos flexibles y sin penalización por abono a capital.</p>
+                                <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                                    <li><i class="fa-solid fa-check text-coopgreen-600 mr-2"></i> Aprobación rápida para asociados activos</li>
+                                    <li><i class="fa-solid fa-check text-coopgreen-600 mr-2"></i> Seguro de saldo deudor incluido</li>
+                                </ul>
+                            </div>
+                            <button onclick="bookWithService('Asesoría de préstamo')" class="mt-6 w-full py-2.5 rounded-xl bg-coopnavy-50 hover:bg-coopnavy-800 text-coopnavy-900 hover:text-white font-bold text-sm transition-all">Solicitar Asesoría →</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-coopnavy-50 text-coopnavy-800 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                                <h3 class="text-lg font-bold text-coopnavy-900">Ahorro a Plazo Fijo</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Haz crecer tu dinero con las mejores tasas de interés del mercado cooperativo. Elige plazos de 3, 6, 12 o 24 meses.</p>
+                                <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                                    <li><i class="fa-solid fa-check text-coopgreen-600 mr-2"></i> Hasta 7.5% de interés anual</li>
+                                    <li><i class="fa-solid fa-check text-coopgreen-600 mr-2"></i> Pago mensual o al vencimiento</li>
+                                </ul>
+                            </div>
+                            <button onclick="bookWithService('Apertura de cuenta')" class="mt-6 w-full py-2.5 rounded-xl bg-coopnavy-50 hover:bg-coopnavy-800 text-coopnavy-900 hover:text-white font-bold text-sm transition-all">Abrir Cuenta →</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-shield-heart"></i></div>
+                                <h3 class="text-lg font-bold text-coopnavy-900">Seguros y Protección Familiar</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Coberturas accesibles de vida, gastos médicos y protección funeraria para que tú y tu familia estén respaldados en todo momento.</p>
+                            </div>
+                            <button onclick="bookWithService('Atención al asociado')" class="mt-6 w-full py-2.5 rounded-xl bg-coopnavy-50 hover:bg-coopnavy-800 text-coopnavy-900 hover:text-white font-bold text-sm transition-all">Consultar Planes →</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <h3 class="text-lg font-bold text-coopnavy-900">Programas Educativos y Becas</h3>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Talleres gratuitos de finanzas personales, emprendimiento y becas escolares anuales para hijos de asociados con buen rendimiento.</p>
+                            </div>
+                            <button onclick="bookWithService('Atención al asociado')" class="mt-6 w-full py-2.5 rounded-xl bg-coopnavy-50 hover:bg-coopnavy-800 text-coopnavy-900 hover:text-white font-bold text-sm transition-all">Más Información →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: ABOUT ========== -->
+                <section id="view-about" class="app-view hidden fade-in space-y-6">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-coopgreen-600">Nuestra Historia</span>
+                        <h2 class="text-2xl font-extrabold text-coopnavy-900 mt-1">COPEGLOBAL RL: Soluciones que trascienden fronteras</h2>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            COPEGLOBAL RL nació con el propósito de impulsar el ahorro solidario y el acceso justo al crédito para familias y emprendedores. Hoy somos una cooperativa sólida que conecta oportunidades financieras con innovación digital y cercanía humana.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6 pt-6 border-t border-cream-200">
+                            <div><h3 class="font-bold text-coopnavy-900 flex items-center gap-2 mb-2"><i class="fa-solid fa-bullseye text-coopgreen-600"></i> Misión</h3><p class="text-xs text-slate-600 leading-relaxed">Brindar servicios financieros inclusivos, ágiles y transparentes que mejoren la calidad de vida de nuestros asociados y sus comunidades.</p></div>
+                            <div><h3 class="font-bold text-coopnavy-900 flex items-center gap-2 mb-2"><i class="fa-solid fa-eye text-coopnavy-800"></i> Visión</h3><p class="text-xs text-slate-600 leading-relaxed">Ser la cooperativa líder en innovación digital y confianza, reconocida por su solidez financiera y vocación de servicio global.</p></div>
+                            <div><h3 class="font-bold text-coopnavy-900 flex items-center gap-2 mb-2"><i class="fa-solid fa-gem text-coopgreen-600"></i> Valores</h3><p class="text-xs text-slate-600 leading-relaxed">Solidaridad, Transparencia, Responsabilidad, Equidad y Compromiso Social en cada decisión que tomamos.</p></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+                        <h3 class="text-lg font-extrabold text-coopnavy-900 mb-4">Directorio de Sucursales</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-cream-50 border border-cream-200">
+                                <div class="font-bold text-sm text-coopnavy-900">Agencia Central</div>
+                                <p class="text-xs text-slate-600 mt-1.5"><i class="fa-solid fa-location-dot text-coopgreen-600 mr-1.5"></i> 4a Calle 12-40, Zona 1</p>
+                                <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-clock text-coopgreen-600 mr-1.5"></i> Lun-Vie 8:30 - 17:00 | Sáb 8:30 - 12:30</p>
+                                <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone text-coopgreen-600 mr-1.5"></i> <span data-support-phone>7761-0000</span></p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-cream-50 border border-cream-200">
+                                <div class="font-bold text-sm text-coopnavy-900">Agencia Zona 3</div>
+                                <p class="text-xs text-slate-600 mt-1.5"><i class="fa-solid fa-location-dot text-coopgreen-600 mr-1.5"></i> Av. Las Américas, Plaza Los Altos</p>
+                                <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-clock text-coopgreen-600 mr-1.5"></i> Lun-Vie 9:00 - 18:00 | Sáb 9:00 - 13:00</p>
+                                <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone text-coopgreen-600 mr-1.5"></i> 7761-0020</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-cream-50 border border-cream-200">
+                                <div class="font-bold text-sm text-coopnavy-900">Agencia Interplaza</div>
+                                <p class="text-xs text-slate-600 mt-1.5"><i class="fa-solid fa-location-dot text-coopgreen-600 mr-1.5"></i> Km 205, Local 14, Nivel 1</p>
+                                <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-clock text-coopgreen-600 mr-1.5"></i> Lun-Dom 10:00 - 19:00</p>
+                                <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone text-coopgreen-600 mr-1.5"></i> 7761-0045</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="section-faq" class="bg-white rounded-2xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+                        <h3 class="text-lg font-extrabold text-coopnavy-900 mb-4">Preguntas Frecuentes (FAQ)</h3>
+                        <div class="space-y-3" id="faq-accordion">
+                            <div class="accordion-item border border-cream-200 rounded-xl overflow-hidden">
+                                <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between text-sm font-bold text-coopnavy-900 hover:bg-cream-50">
+                                    <span>¿Cómo puedo retirar mis ahorros disponibles?</span>
+                                    <i class="fa-solid fa-chevron-down accordion-icon text-xs text-coopgreen-600 transition-transform"></i>
+                                </button>
+                                <div class="accordion-content px-5 bg-cream-50/60 text-xs text-slate-600 leading-relaxed">
+                                    <div class="pb-4">Puedes realizar retiros en cualquiera de nuestras agencias presentando tu documento de identificación (DPI) o a través de transferencias electrónicas programadas.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item border border-cream-200 rounded-xl overflow-hidden">
+                                <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between text-sm font-bold text-coopnavy-900 hover:bg-cream-50">
+                                    <span>¿Qué diferencia hay entre Ahorro Disponible y Aportaciones?</span>
+                                    <i class="fa-solid fa-chevron-down accordion-icon text-xs text-coopgreen-600 transition-transform"></i>
+                                </button>
+                                <div class="accordion-content px-5 bg-cream-50/60 text-xs text-slate-600 leading-relaxed">
+                                    <div class="pb-4">El Ahorro Disponible puedes retirarlo cuando lo necesites. Las Aportaciones representan tu participación como socio propietario de COPEGLOBAL RL y generan excedentes anuales.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item border border-cream-200 rounded-xl overflow-hidden">
+                                <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between text-sm font-bold text-coopnavy-900 hover:bg-cream-50">
+                                    <span>¿Puedo cancelar o reprogramar una cita agendada?</span>
+                                    <i class="fa-solid fa-chevron-down accordion-icon text-xs text-coopgreen-600 transition-transform"></i>
+                                </button>
+                                <div class="accordion-content px-5 bg-cream-50/60 text-xs text-slate-600 leading-relaxed">
+                                    <div class="pb-4">Sí, desde la sección "Agendar Cita" puedes visualizar todas tus citas programadas y cancelarlas en cualquier momento sin costo alguno.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: PROFILE / HELP ========== -->
+                <section id="view-profile" class="app-view hidden fade-in space-y-6">
+                    <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-cream-200 shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-coopnavy-900 to-coopnavy-800 p-6 sm:p-8 text-white flex items-center gap-4 relative overflow-hidden">
+                            <div class="diag-hero-stripe bg-coopgreen-600/80 w-1/3 absolute right-0 top-0 bottom-0 pointer-events-none"></div>
+                            <div id="profile-avatar" class="relative z-10 w-16 h-16 rounded-2xl bg-coopgreen-500 text-coopnavy-950 font-black text-2xl flex items-center justify-center shadow-lg">A</div>
+                            <div class="min-w-0 relative z-10">
+                                <h2 class="text-xl font-extrabold truncate" id="profile-name">Asociado Activo</h2>
+                                <p class="text-blue-100 text-sm truncate" id="profile-email">correo@ejemplo.com</p>
+                                <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold">Asociado #CG-2026-841</span>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                <div class="p-4 rounded-xl bg-cream-50 border border-cream-200">
+                                    <span class="text-xs text-slate-500 block">Estado de membresía</span>
+                                    <span id="profile-status" class="font-bold text-coopgreen-700"><i class="fa-solid fa-circle-check mr-1"></i> Activa y al día</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-cream-50 border border-cream-200">
+                                    <span class="text-xs text-slate-500 block">Soporte</span>
+                                    <span id="profile-support-email" class="font-bold text-coopnavy-900">ayuda@copeglobal.com</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-cream-200 space-y-3">
+                                <h3 class="text-sm font-bold text-coopnavy-900">¿Necesitas ayuda?</h3>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <button onclick="showToast('Simulación: Abriendo chat de WhatsApp COPEGLOBAL RL')" class="flex-1 py-3 px-4 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i> Contacto por WhatsApp
+                                    </button>
+                                    <button onclick="showToast('Simulación: Llamando a central telefónica')" class="flex-1 py-3 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-coopnavy-900 text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                        <i class="fa-solid fa-phone"></i> Llamar a Central
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-cream-200">
+                                <button onclick="logout()" class="w-full py-3 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión y cambiar correo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-cream-200 z-30 flex items-center justify-around py-2 px-1 shadow-lg">
+            <button data-view="dashboard" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 text-coopgreen-600"><i class="fa-solid fa-house text-base"></i><span class="text-[10px] font-bold">Inicio</span></button>
+            <button data-view="balance" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 text-slate-400"><i class="fa-solid fa-wallet text-base"></i><span class="text-[10px] font-medium">Saldo</span></button>
+            <button data-view="appointments" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 text-slate-400"><i class="fa-regular fa-calendar-check text-base"></i><span class="text-[10px] font-medium">Citas</span></button>
+            <button data-view="about" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 text-slate-400"><i class="fa-solid fa-building-columns text-base"></i><span class="text-[10px] font-medium">Cooperativa</span></button>
+        </nav>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Appointment Confirmation Modal -->
+    <div id="apt-modal" class="hidden fixed inset-0 z-50 bg-coopnavy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center fade-in">
+            <div class="w-16 h-16 rounded-full bg-coopgreen-100 text-coopgreen-600 flex items-center justify-center text-3xl mx-auto mb-4"><i class="fa-solid fa-check"></i></div>
+            <h3 class="text-xl font-extrabold text-coopnavy-900">¡Cita Solicitada!</h3>
+            <p class="text-xs text-slate-500 mt-1">Tu solicitud ha sido registrada y sincronizada con el panel administrativo.</p>
+            <div class="mt-5 p-4 rounded-2xl bg-cream-50 border border-cream-200 text-left text-xs space-y-2" id="apt-modal-details"></div>
+            <button onclick="closeAptModal()" class="mt-6 w-full py-3 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white font-bold text-sm transition-all">Entendido</button>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE + PORTAL SCRIPT (MODULAR SDK v10.12.2) ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Configuración oficial de Firebase Firestore
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTjmEzq8BmWmZMU9k0Hbv215dxQ8pZ6S8",
+            authDomain: "prueba-cooperativa-2728c.firebaseapp.com",
+            projectId: "prueba-cooperativa-2728c",
+            storageBucket: "prueba-cooperativa-2728c.firebasestorage.app",
+            messagingSenderId: "400367236596",
+            appId: "1:400367236596:web:8548f08dc65030e33035a1",
+            measurementId: "G-T69V28B3G2"
+        };
+
+        let db = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+        } catch (err) {
+            console.error("Error inicializando Firebase:", err);
+        }
+
+        // ==================== STORAGE KEYS & STATE ====================
+        const STORAGE_EMAIL_KEY = 'copeglobal_user_email';
+        const STORAGE_APTS_KEY = 'copeglobal_appointments_v1';
+        const STORAGE_CONFIG_KEY = 'copeglobal_config_v1';
+        const STORAGE_ANN_KEY = 'copeglobal_announcements_v1';
+
+        const transactions = [
+            { id: 1, date: '20 Dic 2026', desc: 'Acreditación de intereses mensuales', cat: 'deposito', label: 'Depósito', amount: 142.30 },
+            { id: 2, date: '15 Dic 2026', desc: 'Depósito por transferencia bancaria', cat: 'deposito', label: 'Depósito', amount: 2500.00 },
+            { id: 3, date: '05 Dic 2026', desc: 'Cuota Préstamo Personal #12/24', cat: 'prestamo', label: 'Préstamo', amount: -1150.00 },
+            { id: 4, date: '28 Nov 2026', desc: 'Retiro en Agencia Central', cat: 'retiro', label: 'Retiro', amount: -600.00 },
+            { id: 5, date: '15 Nov 2026', desc: 'Aporte mensual obligatorio', cat: 'deposito', label: 'Depósito', amount: 200.00 },
+            { id: 6, date: '05 Nov 2026', desc: 'Cuota Préstamo Personal #11/24', cat: 'prestamo', label: 'Préstamo', amount: -1150.00 },
+            { id: 7, date: '22 Oct 2026', desc: 'Retiro en cajero asociado', cat: 'retiro', label: 'Retiro', amount: -400.00 },
+        ];
+
+        const DEFAULT_ANNOUNCEMENTS = [
+            { id: '1', title: 'Acreditación de intereses de diciembre', category: 'Aviso', active: true, message: 'Se han acreditado Q 142.30 correspondientes a los intereses de tu cuenta de Ahorro Disponible.' },
+            { id: '2', title: 'Horario especial de fin de año', category: 'Evento', active: true, message: 'Nuestras agencias atenderán el 24 y 31 de diciembre hasta las 12:30 hrs. Agenda tu cita con anticipación.' },
+            { id: '3', title: 'Becas Educativas 2027 abiertas', category: 'Promoción', active: true, message: 'Como asociado activo puedes postular a tus hijos para el programa de apoyo escolar.' }
+        ];
+
+        let currentEmail = localStorage.getItem(STORAGE_EMAIL_KEY) || '';
+        let currentFilter = 'todos';
+        let appointments = [];
+        let announcements = [...DEFAULT_ANNOUNCEMENTS];
+        let members = [];
+
+        const pageTitles = {
+            dashboard: { title: 'Panel Principal', subtitle: 'Resumen de tu cuenta y accesos rápidos' },
+            balance: { title: 'Mi Saldo y Movimientos', subtitle: 'Detalle financiero y evolución de ahorros' },
+            appointments: { title: 'Agendar Cita', subtitle: 'Programa atención presencial o virtual' },
+            services: { title: 'Beneficios y Servicios', subtitle: 'Productos diseñados para ti y tu familia' },
+            about: { title: 'Sobre la Cooperativa', subtitle: 'Nuestra historia, sucursales y preguntas frecuentes' },
+            profile: { title: 'Mi Perfil y Ayuda', subtitle: 'Información de asociado y canales de soporte' },
+        };
+
+        const fmtQ = n => `Q ${Number(n || 0).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('apt-date');
+            if (dateInput) dateInput.min = today;
+
+            updateFirebaseBadge();
+
+            if (db) {
+                subscribeToFirestore();
+            } else {
+                loadLocalData();
+                renderAnnouncements();
+                renderAppointments();
+            }
+
+            if (currentEmail) {
+                enterPortal(currentEmail);
+            }
+
+            setupLoginForm();
+            setupNavigation();
+            setupTransactionFilters();
+            setupAppointmentForm();
+            setupFaqAccordion();
+            renderTransactions();
+        });
+
+        function updateFirebaseBadge() {
+            const badge = document.getElementById('portal-firebase-badge');
+            const dot = document.getElementById('mobile-firebase-dot');
+            if (db && badge) {
+                badge.className = 'inline-flex items-center gap-1.5 bg-coopgreen-50 border border-coopgreen-200 text-coopgreen-700 rounded-xl px-3 py-1.5 text-xs font-bold';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-coopgreen-500 animate-pulse"></span> Firebase En Vivo';
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-coopgreen-400';
+            }
+        }
+
+        function loadLocalData() {
+            try {
+                const cfg = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY));
+                if (cfg) applyPortalConfig(cfg);
+            } catch (e) {}
+            try {
+                const savedAnn = JSON.parse(localStorage.getItem(STORAGE_ANN_KEY));
+                if (savedAnn && savedAnn.length) announcements = savedAnn;
+            } catch (e) {}
+            try {
+                const savedApts = JSON.parse(localStorage.getItem(STORAGE_APTS_KEY));
+                appointments = savedApts || [];
+            } catch (e) { appointments = []; }
+        }
+
+        // ==================== FIRESTORE REAL-TIME SYNC ====================
+        function subscribeToFirestore() {
+            // 1. Configuración global del portal (colores, textos, secciones)
+            onSnapshot(doc(db, 'config', 'portal'), (snap) => {
+                if (snap.exists()) applyPortalConfig(snap.data());
+            }, (err) => console.warn('Snapshot config error:', err));
+
+            // 2. Anuncios activos
+            onSnapshot(collection(db, 'announcements'), (snap) => {
+                announcements = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                renderAnnouncements();
+            }, (err) => console.warn('Snapshot announcements error:', err));
+
+            // 3. Citas (filtradas para el asociado actual)
+            onSnapshot(collection(db, 'appointments'), (snap) => {
+                appointments = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                renderAppointments();
+            }, (err) => console.warn('Snapshot appointments error:', err));
+
+            // 4. Saldos de asociados
+            onSnapshot(collection(db, 'members'), (snap) => {
+                members = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                updateMemberBalancesUI();
+            }, (err) => console.warn('Snapshot members error:', err));
+        }
+
+        function applyPortalConfig(cfg) {
+            if (cfg.name) {
+                document.querySelectorAll('[data-brand-name]').forEach(el => {
+                    el.textContent = cfg.name;
+                });
+            }
+            if (cfg.tagline) {
+                document.querySelectorAll('[data-brand-tagline]').forEach(el => {
+                    el.textContent = cfg.tagline;
+                });
+            }
+            if (cfg.heroMessage) {
+                const loginHero = document.getElementById('login-hero-msg');
+                const portalHero = document.getElementById('portal-hero-message');
+                if (loginHero) loginHero.textContent = cfg.heroMessage;
+                if (portalHero) portalHero.textContent = cfg.heroMessage;
+            }
+            if (cfg.primaryColor) {
+                const banner = document.getElementById('portal-hero-banner');
+                if (banner) banner.style.background = cfg.primaryColor;
+            }
+            if (cfg.email) {
+                const pe = document.getElementById('profile-support-email');
+                if (pe) pe.textContent = cfg.email;
+            }
+            if (cfg.phone) {
+                document.querySelectorAll('[data-support-phone]').forEach(el => el.textContent = cfg.phone);
+            }
+            if (cfg.sections) {
+                document.getElementById('section-announcements')?.classList.toggle('hidden', cfg.sections.announcements === false);
+                document.getElementById('section-quick-actions')?.classList.toggle('hidden', cfg.sections.quickActions === false);
+                document.getElementById('section-loans-card')?.classList.toggle('hidden', cfg.sections.loans === false);
+                document.getElementById('section-faq')?.classList.toggle('hidden', cfg.sections.faq === false);
+            }
+        }
+
+        function updateMemberBalancesUI() {
+            if (!currentEmail) return;
+            const m = members.find(x => (x.email || '').toLowerCase() === currentEmail.toLowerCase());
+            if (!m) return;
+            document.getElementById('dash-savings').textContent = fmtQ(m.savings);
+            document.getElementById('dash-contrib').textContent = fmtQ(m.contrib);
+            document.getElementById('dash-loan').textContent = fmtQ(m.loan);
+            document.getElementById('dash-account').textContent = `Cuenta #${m.account || '004-89210'}`;
+            document.getElementById('bal-total').textContent = fmtQ(Number(m.savings || 0) + Number(m.contrib || 0));
+            document.getElementById('bal-savings').textContent = fmtQ(m.savings);
+            document.getElementById('bal-contrib').textContent = fmtQ(m.contrib);
+            const st = document.getElementById('profile-status');
+            if (st) {
+                st.innerHTML = m.status === 'Activo'
+                    ? '<i class="fa-solid fa-circle-check mr-1"></i> Activa y al día'
+                    : '<i class="fa-solid fa-circle-exclamation mr-1"></i> Cuenta suspendida';
+                st.className = m.status === 'Activo' ? 'font-bold text-coopgreen-700' : 'font-bold text-rose-600';
+            }
+        }
+
+        function renderAnnouncements() {
+            const container = document.getElementById('portal-announcements-list');
+            if (!container) return;
+            const active = announcements.filter(a => a.active !== false);
+            if (!active.length) {
+                container.innerHTML = '<p class="text-xs text-slate-400">No hay avisos activos por el momento.</p>';
+                return;
+            }
+            container.innerHTML = active.map(a => {
+                const style = a.category === 'Promoción'
+                    ? { wrap: 'bg-amber-50/70 border-amber-200', iconBg: 'bg-amber-500 text-white', icon: 'fa-star' }
+                    : a.category === 'Evento'
+                        ? { wrap: 'bg-coopnavy-50/70 border-blue-200', iconBg: 'bg-coopnavy-800 text-white', icon: 'fa-calendar-day' }
+                        : { wrap: 'bg-coopgreen-50/70 border-coopgreen-200', iconBg: 'bg-coopgreen-600 text-white', icon: 'fa-bullhorn' };
+                return `
+                    <div class="flex items-start gap-3.5 p-3.5 rounded-xl border ${style.wrap}">
+                        <div class="w-8 h-8 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0 text-xs">
+                            <i class="fa-solid ${style.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-coopnavy-900">${a.title}</div>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${a.message}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== LOGIN / LOGOUT ====================
+        function setupLoginForm() {
+            const form = document.getElementById('login-form');
+            const input = document.getElementById('email-input');
+            const errorMsg = document.getElementById('email-error');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = input.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailRegex.test(email)) {
+                    errorMsg.classList.remove('hidden');
+                    input.classList.add('border-rose-500', 'ring-1', 'ring-rose-500');
+                    return;
+                }
+
+                errorMsg.classList.add('hidden');
+                input.classList.remove('border-rose-500', 'ring-1', 'ring-rose-500');
+                currentEmail = email;
+                localStorage.setItem(STORAGE_EMAIL_KEY, email);
+                enterPortal(email);
+                showToast(`¡Bienvenido a COPEGLOBAL RL, ${email.split('@')[0]}!`);
+            });
+        }
+
+        function enterPortal(email) {
+            currentEmail = email;
+            const namePart = email.split('@')[0];
+            const displayName = namePart.charAt(0).toUpperCase() + namePart.slice(1).replace(/[._-]/g, ' ');
+            const initial = displayName.charAt(0).toUpperCase();
+
+            document.getElementById('sidebar-email').textContent = email;
+            document.getElementById('sidebar-avatar').textContent = initial;
+            document.getElementById('mobile-avatar').textContent = initial;
+            document.getElementById('welcome-user-name').textContent = displayName;
+            document.getElementById('welcome-user-email').textContent = email;
+            document.getElementById('profile-name').textContent = displayName;
+            document.getElementById('profile-email').textContent = email;
+            document.getElementById('profile-avatar').textContent = initial;
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            updateMemberBalancesUI();
+            renderAppointments();
+            navigateTo('dashboard');
+        }
+
+        function logout() {
+            currentEmail = '';
+            localStorage.removeItem(STORAGE_EMAIL_KEY);
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('email-input').value = '';
+            document.getElementById('mobile-menu').classList.add('hidden');
+            showToast('Has cerrado sesión correctamente.');
+        }
+
+        // ==================== NAVIGATION ====================
+        function setupNavigation() {
+            document.querySelectorAll('.nav-link, .nav-link-mobile, .bottom-nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const view = btn.getAttribute('data-view');
+                    if (view) {
+                        navigateTo(view);
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        function navigateTo(viewId) {
+            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.remove('hidden');
+
+            if (pageTitles[viewId]) {
+                document.getElementById('page-title').textContent = pageTitles[viewId].title;
+                document.getElementById('page-subtitle').textContent = pageTitles[viewId].subtitle;
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const active = link.getAttribute('data-view') === viewId;
+                link.classList.toggle('bg-coopgreen-600', active);
+                link.classList.toggle('text-white', active);
+                link.classList.toggle('shadow-md', active);
+                link.classList.toggle('text-blue-100/80', !active);
+            });
+
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                const active = btn.getAttribute('data-view') === viewId;
+                btn.classList.toggle('text-coopgreen-600', active);
+                btn.classList.toggle('text-slate-400', !active);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function bookWithService(serviceType) {
+            const select = document.getElementById('apt-type');
+            if (select) select.value = serviceType;
+            navigateTo('appointments');
+        }
+
+        // ==================== TRANSACTIONS ====================
+        function setupTransactionFilters() {
+            document.querySelectorAll('.tx-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.tx-filter-btn').forEach(b => {
+                        b.classList.remove('bg-coopnavy-800', 'text-white', 'font-bold');
+                        b.classList.add('bg-cream-100', 'text-slate-700', 'font-medium');
+                    });
+                    btn.classList.add('bg-coopnavy-800', 'text-white', 'font-bold');
+                    btn.classList.remove('bg-cream-100', 'text-slate-700', 'font-medium');
+                    renderTransactions();
+                });
+            });
+            document.getElementById('tx-search').addEventListener('input', renderTransactions);
+        }
+
+        function renderTransactions() {
+            const tbody = document.getElementById('tx-table-body');
+            const queryText = document.getElementById('tx-search').value.toLowerCase();
+            const filtered = transactions.filter(tx => {
+                const matchesFilter = currentFilter === 'todos' || tx.cat === currentFilter;
+                const matchesSearch = tx.desc.toLowerCase().includes(queryText) || tx.date.toLowerCase().includes(queryText);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-slate-400 text-xs">No se encontraron movimientos con esos criterios.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(tx => {
+                const isPos = tx.amount > 0;
+                const badgeClass = tx.cat === 'deposito' ? 'bg-coopgreen-50 text-coopgreen-700' : tx.cat === 'retiro' ? 'bg-rose-50 text-rose-700' : 'bg-coopnavy-50 text-coopnavy-800';
+                return `
+                    <tr class="hover:bg-cream-50/70 transition-colors">
+                        <td class="px-6 py-4 text-xs text-slate-500 whitespace-nowrap">${tx.date}</td>
+                        <td class="px-6 py-4 font-semibold text-coopnavy-900">${tx.desc}</td>
+                        <td class="px-6 py-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${tx.label}</span></td>
+                        <td class="px-6 py-4 text-right font-extrabold whitespace-nowrap ${isPos ? 'text-coopgreen-600' : 'text-coopnavy-900'}">
+                            ${isPos ? '+' : '-'} Q ${Math.abs(tx.amount).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== APPOINTMENTS ====================
+        function setupAppointmentForm() {
+            const timeInput = document.getElementById('apt-time');
+            document.querySelectorAll('.time-slot-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('bg-coopgreen-600', 'text-white', 'border-coopgreen-600'));
+                    btn.classList.add('bg-coopgreen-600', 'text-white', 'border-coopgreen-600');
+                    timeInput.value = btn.getAttribute('data-time');
+                });
+            });
+
+            document.getElementById('appointment-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const time = timeInput.value;
+                if (!time) {
+                    showToast('Por favor selecciona un horario disponible.', 'error');
+                    return;
+                }
+
+                const folio = 'CP-' + Math.floor(100000 + Math.random() * 900000);
+                const newApt = {
+                    folio,
+                    email: currentEmail || 'asociado@copeglobal.com',
+                    type: document.getElementById('apt-type').value,
+                    branch: document.getElementById('apt-branch').value,
+                    date: document.getElementById('apt-date').value,
+                    time,
+                    note: document.getElementById('apt-notes').value.trim(),
+                    status: 'Pendiente'
+                };
+
+                if (db) {
+                    try {
+                        await addDoc(collection(db, 'appointments'), newApt);
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Error al guardar en Firebase.', 'error');
+                        return;
+                    }
+                } else {
+                    appointments.unshift({ id: String(Date.now()), ...newApt });
+                    localStorage.setItem(STORAGE_APTS_KEY, JSON.stringify(appointments));
+                    renderAppointments();
+                }
+
+                document.getElementById('apt-modal-details').innerHTML = `
+                    <div class="flex justify-between"><span class="text-slate-500">Folio:</span><span class="font-extrabold text-coopnavy-900">${newApt.folio}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Trámite:</span><span class="font-semibold text-coopnavy-900">${newApt.type}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Modalidad:</span><span class="font-semibold text-coopnavy-900 text-right max-w-[180px]">${newApt.branch}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Fecha y Hora:</span><span class="font-semibold text-coopnavy-900">${newApt.date} • ${newApt.time}</span></div>
+                `;
+                document.getElementById('apt-modal').classList.remove('hidden');
+
+                e.target.reset();
+                timeInput.value = '';
+                document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('bg-coopgreen-600', 'text-white', 'border-coopgreen-600'));
+            });
+        }
+
+        function closeAptModal() {
+            document.getElementById('apt-modal').classList.add('hidden');
+        }
+
+        function renderAppointments() {
+            const container = document.getElementById('appointments-list');
+            const userApts = currentEmail
+                ? appointments.filter(a => !a.email || a.email.toLowerCase() === currentEmail.toLowerCase())
+                : appointments;
+
+            document.getElementById('apt-count').textContent = userApts.length;
+
+            if (userApts.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400"><i class="fa-regular fa-calendar text-3xl mb-2 opacity-50"></i><p class="text-xs">Aún no tienes citas agendadas.</p></div>`;
+                return;
+            }
+
+            const statusBadge = s => ({
+                Pendiente: 'bg-amber-100 text-amber-700',
+                Confirmada: 'bg-coopgreen-100 text-coopgreen-700',
+                Completada: 'bg-coopnavy-100 text-coopnavy-800',
+                Cancelada: 'bg-rose-100 text-rose-700'
+            }[s] || 'bg-slate-100 text-slate-600');
+
+            container.innerHTML = userApts.map(apt => `
+                <div class="p-4 rounded-xl border border-cream-200 bg-cream-50/70 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold text-coopnavy-800 bg-coopnavy-50 px-2 py-0.5 rounded">${apt.folio}</span>
+                            <div class="text-sm font-bold text-coopnavy-900 mt-1">${apt.type}</div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${statusBadge(apt.status)}">${apt.status}</span>
+                    </div>
+                    <div class="text-xs text-slate-600 space-y-0.5">
+                        <div><i class="fa-solid fa-location-dot text-coopgreen-600 w-4"></i> ${apt.branch}</div>
+                        <div><i class="fa-regular fa-clock text-coopgreen-600 w-4"></i> ${apt.date} • ${apt.time}</div>
+                    </div>
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="cancelAppointment('${apt.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800 hover:underline">Cancelar cita</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function cancelAppointment(id) {
+            if (db) {
+                try {
+                    await deleteDoc(doc(db, 'appointments', String(id)));
+                } catch (err) {
+                    console.error(err);
+                    showToast('No se pudo cancelar en Firebase.', 'error');
+                    return;
+                }
+            } else {
+                appointments = appointments.filter(a => String(a.id) !== String(id));
+                localStorage.setItem(STORAGE_APTS_KEY, JSON.stringify(appointments));
+                renderAppointments();
+            }
+            showToast('Cita cancelada correctamente.');
+        }
+
+        // ==================== FAQ ACCORDION ====================
+        function setupFaqAccordion() {
+            document.querySelectorAll('.accordion-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.accordion-item');
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+        }
+
+        // ==================== TOAST NOTIFICATIONS ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600' : 'bg-coopnavy-900';
+            toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 fade-in pointer-events-auto border border-white/10`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-coopgreen-400'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s ease'; setTimeout(() => toast.remove(), 300); }, 3500);
+        }
+
+        window.navigateTo = navigateTo;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.logout = logout;
+        window.bookWithService = bookWithService;
+        window.closeAptModal = closeAptModal;
+        window.cancelAppointment = cancelAppointment;
+        window.showToast = showToast;
+    </script>
+</body>
+</html>
