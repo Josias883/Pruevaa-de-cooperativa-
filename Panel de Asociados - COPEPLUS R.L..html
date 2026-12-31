@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPEPLUS R.L. | Portal del Asociado</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        coopgreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#1f8f33',
+                            700: '#187529',
+                            800: '#135c20',
+                            900: '#0e4518',
+                        },
+                        coopnavy: {
+                            50: '#eff4fc',
+                            100: '#dce7f7',
+                            600: '#2554b0',
+                            700: '#1c418a',
+                            800: '#153375',
+                            900: '#0f2454',
+                            950: '#091636',
+                        },
+                        cooporange: {
+                            400: '#fb923c',
+                            500: '#f26522',
+                            600: '#ea580c',
+                        },
+                        coopyellow: {
+                            400: '#facc15',
+                            500: '#f59e0b',
+                        },
+                        cream: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                        }
+                    },
+                    boxShadow: {
+                        '3d': '0 10px 25px -5px rgba(15, 36, 84, 0.12), 0 8px 10px -6px rgba(15, 36, 84, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
+                        '3d-btn': '0 6px 14px -3px rgba(31, 143, 51, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35)',
+                        '3d-navy': '0 14px 30px -10px rgba(15, 36, 84, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #153375; }
+
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .diag-green-corner {
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+        .diag-hero-stripe {
+            clip-path: polygon(28% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #ffffff 0%, #f1f5f9 55%, #e8eef6 100%);
+        }
+        .bg-white {
+            box-shadow: 0 10px 25px -10px rgba(15, 36, 84, 0.10), 0 4px 10px -6px rgba(15, 36, 84, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        .btn-3d-green {
+            background-image: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0.06) 100%);
+        }
+        .diag-green-corner {
+            background-image: linear-gradient(135deg, #2eb844 0%, #136b24 100%) !important;
+        }
+    </style>
+</head>
+<body id="portal-body" class="text-slate-800 antialiased font-sans selection:bg-coopgreen-200 selection:text-coopnavy-900">
+
+    <!-- ==================== MAINTENANCE MODE SCREEN ==================== -->
+    <div id="maintenance-screen" class="hidden fixed inset-0 z-[100] bg-gradient-to-br from-coopnavy-950 via-coopnavy-900 to-coopnavy-800 flex items-center justify-center p-6 text-white">
+        <div class="max-w-md w-full bg-white text-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl text-center space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h1 class="text-2xl font-black text-coopnavy-900" id="maint-brand-name">COPEPLUS R.L.</h1>
+            <h2 class="text-sm font-bold text-amber-600 uppercase tracking-wider">Modo Mantenimiento Activo</h2>
+            <p id="maintenance-message" class="text-sm text-slate-600 leading-relaxed">
+                Estamos realizando mejoras en el portal. Volvemos pronto.
+            </p>
+            <div id="maint-support-links" class="pt-4 border-t border-cream-200 flex flex-wrap justify-center gap-3 text-xs font-bold"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MEMBER LOGIN SCREEN ==================== -->
+    <div id="member-login-screen" class="min-h-screen w-full flex flex-col lg:flex-row bg-cream-50">
+        <!-- Left Brand Panel -->
+        <div class="lg:w-1/2 bg-cream-100 text-coopnavy-900 p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-cream-200">
+            <div class="diag-green-corner bg-coopgreen-600 w-36 h-36 sm:w-52 sm:h-52 absolute top-0 left-0 pointer-events-none shadow-lg"></div>
+            <div class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-coopnavy-800/5 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center mt-10 lg:mt-6">
+                <div class="mb-6 bg-white/90 backdrop-blur-sm p-6 rounded-3xl shadow-sm border border-cream-200">
+                    <svg viewBox="0 0 420 200" class="w-64 sm:w-72 h-auto mx-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo COPEPLUS R.L.">
+                        <defs>
+                            <linearGradient id="cpBlue" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#224da8"/>
+                                <stop offset="55%" stop-color="#153375"/>
+                                <stop offset="100%" stop-color="#0b1d47"/>
+                            </linearGradient>
+                            <linearGradient id="cpGreen" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2eb844"/>
+                                <stop offset="100%" stop-color="#136b24"/>
+                            </linearGradient>
+                            <linearGradient id="cpOrange" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ff8533"/>
+                                <stop offset="100%" stop-color="#d9480f"/>
+                            </linearGradient>
+                            <linearGradient id="cpYellow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#f59e0b"/>
+                            </linearGradient>
+                            <filter id="soft3d" x="-10%" y="-10%" width="125%" height="130%">
+                                <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0f2454" flood-opacity="0.22"/>
+                            </filter>
+                        </defs>
+                        <path d="M 105 92 C 102 30, 178 14, 212 50 C 176 26, 118 42, 116 92 Z" fill="url(#cpGreen)" filter="url(#soft3d)"/>
+                        <circle cx="164" cy="54" r="9" fill="url(#cpOrange)" filter="url(#soft3d)"/>
+                        <path d="M 134 65 Q 158 58 188 64 Q 170 72 162 84 Q 174 88 182 96 L 170 98 Q 160 89 152 87 Q 142 93 130 98 L 126 94 Q 142 82 146 72 Q 138 69 134 65 Z" fill="url(#cpOrange)" filter="url(#soft3d)"/>
+                        <text x="206" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="48" letter-spacing="1" fill="url(#cpBlue)" filter="url(#soft3d)">COPEPLUS R.L.</text>
+                        <g transform="translate(81, 108) scale(0.75)" fill="url(#cpGreen)">
+                            <polygon points="8,0 1,11 15,11"/>
+                            <polygon points="8,7 0,19 16,19"/>
+                            <polygon points="18,3 12,13 24,13"/>
+                            <polygon points="18,9 11,19 25,19"/>
+                        </g>
+                        <g transform="translate(268, 76)" filter="url(#soft3d)">
+                            <rect x="6" y="0" width="8" height="22" rx="2" fill="url(#cpYellow)"/>
+                            <rect x="0" y="7" width="20" height="8" rx="2" fill="url(#cpYellow)"/>
+                        </g>
+                        <path d="M 38 156 Q 210 132 384 150 Q 210 144 38 156 Z" fill="url(#cpGreen)" filter="url(#soft3d)"/>
+                        <text x="210" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" letter-spacing="0.4" fill="url(#cpBlue)">Impulsando Tu Futuro</text>
+                    </svg>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coopnavy-900 text-white text-[11px] font-bold mb-4 uppercase tracking-wider">
+                    <i class="fa-solid fa-building-columns text-coopgreen-400"></i> Portal del Asociado
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight text-coopnavy-900 mb-3 max-w-md">
+                    Tu cooperativa <span class="text-coopgreen-600">siempre contigo.</span>
+                </h1>
+                <p class="text-slate-600 text-sm max-w-md leading-relaxed" id="login-tagline-desc">
+                    Consulta tus ahorros, aportaciones y préstamos, entérate de las últimas promociones y agenda citas en tus sucursales favoritas.
+                </p>
+            </div>
+
+            <div class="relative z-10 mt-10 pt-6 border-t border-cream-200 flex flex-wrap justify-center gap-5 text-xs font-semibold text-coopnavy-800">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-wallet text-coopgreen-600"></i> Saldos en Línea</span>
+                <span class="flex items-center gap-2"><i class="fa-regular fa-calendar-check text-coopgreen-600"></i> Citas Rápidas</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-coopnavy-800"></i> 100% Seguro</span>
+            </div>
+        </div>
+
+        <!-- Right Login Form -->
+        <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16 bg-gradient-to-br from-coopnavy-900 via-coopnavy-800 to-coopnavy-950 relative overflow-hidden">
+            <div class="absolute bottom-0 right-0 w-72 h-72 bg-coopgreen-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="w-full max-w-md bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border border-white/20 relative z-10">
+                <div class="mb-7">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coopgreen-50 text-coopgreen-700 text-xs font-bold mb-4">
+                        <i class="fa-solid fa-user-check"></i> Acceso de Asociados
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-coopnavy-900">Bienvenido</h2>
+                    <p class="text-slate-500 text-sm mt-1.5">Ingresa tu correo electrónico registrado para consultar tu cuenta.</p>
+                </div>
+
+                <form id="member-login-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="member-email-input" class="block text-xs font-bold text-coopnavy-900 mb-1.5">Correo electrónico</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="email" id="member-email-input" required placeholder="asociado@correo.com"
+                                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-cream-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-coopgreen-500 transition-all" />
+                        </div>
+                    </div>
+
+                    <p id="member-login-error" class="hidden text-xs text-rose-600 flex items-center gap-1.5 bg-rose-50 p-2.5 rounded-lg border border-rose-100">
+                        <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+                        <span id="member-login-error-text">Error al iniciar sesión.</span>
+                    </p>
+
+                    <button type="submit" class="btn-3d-green w-full py-3.5 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white font-bold text-sm shadow-lg shadow-coopgreen-600/30 transition-all flex items-center justify-center gap-2 mt-2">
+                        <span>Ingresar al Portal</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 text-[11px] text-slate-500 text-center leading-relaxed">
+                    Si la base de datos aún no tiene asociados registrados, puedes probar con cualquier correo (ej. <code class="bg-cream-100 px-1.5 py-0.5 rounded text-coopnavy-900 font-semibold">demo@copeplus.gt</code>) en modo vista previa.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MEMBER APP SHELL ==================== -->
+    <div id="member-shell" class="hidden min-h-screen w-full flex flex-col lg:flex-row">
+
+        <!-- Desktop Sidebar -->
+        <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-coopnavy-900 text-white fixed inset-y-0 left-0 z-30 shadow-xl">
+            <div class="p-5 flex items-center gap-3 border-b border-white/10">
+                <div class="w-11 h-11 rounded-2xl bg-cream-50 flex items-center justify-center shadow-inner shrink-0 p-1">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="COPEPLUS R.L.">
+                        <defs>
+                            <linearGradient id="cpIconGreen" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2eb844"/>
+                                <stop offset="100%" stop-color="#136b24"/>
+                            </linearGradient>
+                            <linearGradient id="cpIconOrange" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ff8533"/>
+                                <stop offset="100%" stop-color="#d9480f"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M 24 88 C 16 26, 86 12, 108 50 C 78 24, 34 38, 34 88 Z" fill="url(#cpIconGreen)"/>
+                        <circle cx="68" cy="48" r="10" fill="url(#cpIconOrange)"/>
+                        <path d="M 36 60 Q 62 52 94 58 Q 74 68 65 82 Q 78 88 86 98 L 72 100 Q 61 88 52 85 Q 40 93 28 100 L 24 94 Q 42 80 47 69 Z" fill="url(#cpIconOrange)"/>
+                        <rect x="86" y="18" width="7" height="19" rx="2" fill="#f59e0b"/>
+                        <rect x="80" y="24" width="19" height="7" rx="2" fill="#f59e0b"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div id="sidebar-brand-name" class="text-base font-black leading-none tracking-tight text-white truncate">
+                        COPEPLUS R.L.
+                    </div>
+                    <div id="sidebar-status-badge" class="text-[11px] text-coopgreen-300 mt-1 flex items-center gap-1.5 font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-coopgreen-400 animate-pulse"></span> Conectando...
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+                <button data-view="home" class="member-nav-link w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-coopgreen-600 text-white shadow-md">
+                    <i class="fa-solid fa-house w-5 text-center"></i>
+                    <span>Inicio y Saldos</span>
+                </button>
+                <button data-view="appointments" class="member-nav-link w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-regular fa-calendar-check w-5 text-center"></i>
+                    <span>Agendar Cita</span>
+                </button>
+                <button data-view="branches" class="member-nav-link w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-location-dot w-5 text-center"></i>
+                    <span>Sucursales</span>
+                </button>
+                <button data-view="faq" class="member-nav-link w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:bg-white/10 hover:text-white">
+                    <i class="fa-regular fa-circle-question w-5 text-center"></i>
+                    <span>Preguntas Frecuentes</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-white/10 space-y-2.5">
+                <div class="flex items-center gap-3 px-2 py-1">
+                    <div id="member-avatar" class="w-9 h-9 rounded-full bg-coopgreen-500 text-coopnavy-950 font-black flex items-center justify-center text-xs shrink-0">A</div>
+                    <div class="min-w-0 flex-1">
+                        <div id="member-name-display" class="text-xs font-bold text-white truncate">Asociado</div>
+                        <div id="member-email-display" class="text-[11px] text-blue-200/80 truncate">—</div>
+                    </div>
+                </div>
+                <button onclick="memberLogout()" class="w-full py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white text-xs font-bold transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <header class="lg:hidden sticky top-0 z-30 bg-coopnavy-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-cream-50 flex items-center justify-center p-1">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="COPEPLUS R.L.">
+                        <path d="M 24 88 C 16 26, 86 12, 108 50 C 78 24, 34 38, 34 88 Z" fill="#1f8f33"/>
+                        <circle cx="68" cy="48" r="10" fill="#f26522"/>
+                        <path d="M 36 60 Q 62 52 94 58 Q 74 68 65 82 Q 78 88 86 98 L 72 100 Q 61 88 52 85 Q 40 93 28 100 L 24 94 Q 42 80 47 69 Z" fill="#f26522"/>
+                        <rect x="86" y="18" width="7" height="19" rx="2" fill="#f59e0b"/>
+                        <rect x="80" y="24" width="19" height="7" rx="2" fill="#f59e0b"/>
+                    </svg>
+                </div>
+                <span class="font-black text-sm tracking-tight" id="mobile-brand-name">COPEPLUS R.L.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <span id="mobile-firebase-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400" title="Estado Firebase"></span>
+                <button onclick="toggleMobileDrawer()" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden fixed inset-0 z-40 bg-coopnavy-950/70 backdrop-blur-sm">
+            <div class="bg-coopnavy-900 text-white w-72 max-w-[85vw] h-full flex flex-col shadow-2xl">
+                <div class="p-5 flex items-center justify-between border-b border-white/10">
+                    <span class="font-bold">Menú Asociado</span>
+                    <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+                    <button data-view="home" class="member-nav-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-coopgreen-600 text-white"><i class="fa-solid fa-house w-5 text-center"></i> Inicio y Saldos</button>
+                    <button data-view="appointments" class="member-nav-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-regular fa-calendar-check w-5 text-center"></i> Agendar Cita</button>
+                    <button data-view="branches" class="member-nav-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-solid fa-location-dot w-5 text-center"></i> Sucursales</button>
+                    <button data-view="faq" class="member-nav-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100/80 hover:bg-white/10"><i class="fa-regular fa-circle-question w-5 text-center"></i> Preguntas Frecuentes</button>
+                </nav>
+                <div class="p-4 border-t border-white/10">
+                    <button onclick="memberLogout()" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Area -->
+        <main class="flex-1 lg:ml-72 min-h-screen flex flex-col w-full">
+            <!-- Global Promo / Alert Ribbon -->
+            <div id="global-ribbon" class="hidden w-full px-4 py-2 text-xs font-bold text-white text-center shadow-sm"></div>
+
+            <!-- Content Container -->
+            <div class="p-4 sm:p-6 lg:p-8 flex-1 max-w-6xl w-full mx-auto space-y-6">
+
+                <!-- ========== VIEW: HOME & BALANCES ========== -->
+                <section id="view-home" class="member-view fade-in space-y-6">
+                    <!-- Customizable Hero Banner -->
+                    <div id="hero-banner" class="rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-3d-navy relative overflow-hidden transition-all" style="background-color:#0f2454;">
+                        <div id="hero-accent-stripe" class="diag-hero-stripe w-2/5 absolute right-0 top-0 bottom-0 pointer-events-none opacity-90" style="background-color:#1f8f33;"></div>
+                        <div class="relative z-10 max-w-xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-bold mb-3">
+                                <i class="fa-solid fa-sparkles text-coopyellow-400"></i> <span id="hero-tagline">Impulsando Tu Futuro</span>
+                            </span>
+                            <h1 id="hero-title" class="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight mb-2">¡Hola, Asociado!</h1>
+                            <p id="hero-message" class="text-sm text-white/90 leading-relaxed mb-5">Accede a tus saldos, movimientos y agenda tus citas de forma rápida y segura.</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button onclick="navigateTo('appointments')" id="hero-cta-btn" class="px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-lg transition-all flex items-center gap-2" style="background-color:#1f8f33;">
+                                    <i class="fa-regular fa-calendar-plus"></i> Agendar Cita
+                                </button>
+                                <span id="hero-account-badge" class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs font-mono font-semibold">
+                                    Cuenta: #—
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Announcements Banner -->
+                    <div id="section-announcements" class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base font-extrabold text-coopnavy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-bullhorn text-coopgreen-600"></i> Anuncios y Campañas
+                            </h2>
+                        </div>
+                        <div id="announcements-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <!-- Accounts & Balances Summary -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div class="card-dynamic bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ahorro Disponible</span>
+                                <div class="w-10 h-10 rounded-xl bg-coopgreen-50 text-coopgreen-600 flex items-center justify-center"><i class="fa-solid fa-piggy-bank text-lg"></i></div>
+                            </div>
+                            <div id="bal-savings" class="text-2xl sm:text-3xl font-black text-coopnavy-900">Q 0.00</div>
+                            <div class="text-[11px] text-coopgreen-700 font-semibold mt-1.5 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Disponible para retiro</div>
+                        </div>
+
+                        <div class="card-dynamic bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Aportaciones</span>
+                                <div class="w-10 h-10 rounded-xl bg-coopnavy-50 text-coopnavy-800 flex items-center justify-center"><i class="fa-solid fa-shield-heart text-lg"></i></div>
+                            </div>
+                            <div id="bal-contrib" class="text-2xl sm:text-3xl font-black text-coopnavy-900">Q 0.00</div>
+                            <div class="text-[11px] text-coopnavy-700 font-semibold mt-1.5">Capital social acumulado</div>
+                        </div>
+
+                        <div id="card-loans" class="card-dynamic bg-white rounded-3xl p-6 border border-cream-200 shadow-sm sm:col-span-2 lg:col-span-1">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Préstamo Activo</span>
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-hand-holding-dollar text-lg"></i></div>
+                            </div>
+                            <div id="bal-loan" class="text-2xl sm:text-3xl font-black text-coopnavy-900">Q 0.00</div>
+                            <div class="text-[11px] text-amber-700 font-semibold mt-1.5">Saldo pendiente de crédito</div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Visual Chart & Quick Actions -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div id="section-chart" class="lg:col-span-7 bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-base font-extrabold text-coopnavy-900">Distribución de tus Finanzas</h3>
+                                    <p class="text-xs text-slate-500">Comparativa visual entre ahorros, aportaciones y préstamos</p>
+                                </div>
+                                <i class="fa-solid fa-chart-column text-coopgreen-600 text-lg"></i>
+                            </div>
+                            <div id="savings-chart-container" class="space-y-4 pt-2"></div>
+                        </div>
+
+                        <div id="section-quickactions" class="lg:col-span-5 bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                            <h3 class="text-base font-extrabold text-coopnavy-900 mb-4">Accesos Rápidos</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="navigateTo('appointments')" class="p-4 rounded-2xl bg-cream-50 hover:bg-coopgreen-50 border border-cream-200 hover:border-coopgreen-300 flex flex-col items-center text-center gap-2 transition-all">
+                                    <div class="w-10 h-10 rounded-xl bg-coopgreen-600 text-white flex items-center justify-center"><i class="fa-regular fa-calendar-check"></i></div>
+                                    <span class="text-xs font-bold text-coopnavy-900">Agendar Cita</span>
+                                </button>
+                                <button onclick="navigateTo('branches')" class="p-4 rounded-2xl bg-cream-50 hover:bg-coopnavy-50 border border-cream-200 hover:border-blue-200 flex flex-col items-center text-center gap-2 transition-all">
+                                    <div class="w-10 h-10 rounded-xl bg-coopnavy-800 text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                                    <span class="text-xs font-bold text-coopnavy-900">Ver Sucursales</span>
+                                </button>
+                                <button onclick="navigateTo('faq')" class="p-4 rounded-2xl bg-cream-50 hover:bg-amber-50 border border-cream-200 hover:border-amber-200 flex flex-col items-center text-center gap-2 transition-all">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center"><i class="fa-regular fa-circle-question"></i></div>
+                                    <span class="text-xs font-bold text-coopnavy-900">Preguntas FAQ</span>
+                                </button>
+                                <a id="quick-whatsapp-link" href="#" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-cream-50 hover:bg-emerald-50 border border-cream-200 hover:border-emerald-300 flex flex-col items-center text-center gap-2 transition-all">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg"><i class="fa-brands fa-whatsapp"></i></div>
+                                    <span class="text-xs font-bold text-coopnavy-900">WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: APPOINTMENTS ========== -->
+                <section id="view-appointments" class="member-view hidden fade-in space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Appointment Form -->
+                        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+                            <h2 class="text-lg font-extrabold text-coopnavy-900 mb-1">Agendar Nueva Cita</h2>
+                            <p class="text-xs text-slate-500 mb-5">Selecciona el trámite, la sucursal y tu horario preferido.</p>
+
+                            <form id="apt-form" class="space-y-4 text-xs">
+                                <div>
+                                    <label class="block font-bold text-coopnavy-900 mb-1.5">Tipo de Trámite</label>
+                                    <select id="apt-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-coopgreen-500">
+                                        <option value="Apertura de Cuenta">Apertura de Cuenta</option>
+                                        <option value="Solicitud de Préstamo">Solicitud de Préstamo</option>
+                                        <option value="Actualización de Datos">Actualización de Datos</option>
+                                        <option value="Asesoría Financiera">Asesoría Financiera</option>
+                                        <option value="Retiro / Depósito Especial">Retiro / Depósito Especial</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-coopnavy-900 mb-1.5">Sucursal</label>
+                                    <select id="apt-branch" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-coopgreen-500"></select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block font-bold text-coopnavy-900 mb-1.5">Fecha</label>
+                                        <input type="date" id="apt-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream-50/50 focus:outline-none focus:ring-2 focus:ring-coopgreen-500" />
+                                    </div>
+                                    <div>
+                                        <label class="block font-bold text-coopnavy-900 mb-1.5">Hora</label>
+                                        <select id="apt-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-coopgreen-500">
+                                            <option value="09:00 AM">09:00 AM</option>
+                                            <option value="10:00 AM">10:00 AM</option>
+                                            <option value="11:00 AM">11:00 AM</option>
+                                            <option value="02:00 PM">02:00 PM</option>
+                                            <option value="03:00 PM">03:00 PM</option>
+                                            <option value="04:00 PM">04:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-3d-green w-full py-3.5 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-regular fa-paper-plane"></i> Confirmar Solicitud
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Appointment History -->
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h2 class="text-lg font-extrabold text-coopnavy-900">Mis Citas</h2>
+                                    <p class="text-xs text-slate-500">Historial y estado actual en tiempo real</p>
+                                </div>
+                            </div>
+                            <div id="member-apt-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== VIEW: BRANCHES ========== -->
+                <section id="view-branches" class="member-view hidden fade-in space-y-5">
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                        <h2 class="text-lg font-extrabold text-coopnavy-900">Directorio de Sucursales</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Encuentra la agencia más cercana, su horario y teléfono de atención.</p>
+                    </div>
+                    <div id="branches-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </section>
+
+                <!-- ========== VIEW: FAQ ========== -->
+                <section id="view-faq" class="member-view hidden fade-in space-y-5">
+                    <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-sm">
+                        <h2 class="text-lg font-extrabold text-coopnavy-900">Preguntas Frecuentes (FAQ)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Respuestas rápidas a las consultas más comunes de nuestros asociados.</p>
+                    </div>
+                    <div class="space-y-3" id="faq-accordion">
+                        <div class="bg-white rounded-2xl border border-cream-200 overflow-hidden">
+                            <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-coopnavy-900">
+                                <span>¿Cómo puedo agendar o reprogramar una cita?</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-coopgreen-600 transition-transform" id="faq-icon-0"></i>
+                            </button>
+                            <div id="faq-body-0" class="hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed">
+                                Ingresa a la sección <strong>Agendar Cita</strong>, elige el tipo de trámite, la sucursal y tu horario preferido. Nuestro equipo administrativo confirmará tu cita y verás el cambio de estado aquí mismo en tiempo real.
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-cream-200 overflow-hidden">
+                            <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-coopnavy-900">
+                                <span>¿Con qué frecuencia se actualizan mis saldos?</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-coopgreen-600 transition-transform" id="faq-icon-1"></i>
+                            </button>
+                            <div id="faq-body-1" class="hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed">
+                                Tus saldos de Ahorro Disponible, Aportaciones y Préstamo Activo están sincronizados en tiempo real con nuestro sistema administrativo. Cualquier ajuste se refleja al instante.
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-cream-200 overflow-hidden">
+                            <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-coopnavy-900">
+                                <span>¿Qué hago si mi cuenta aparece como Suspendida?</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-coopgreen-600 transition-transform" id="faq-icon-2"></i>
+                            </button>
+                            <div id="faq-body-2" class="hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed">
+                                Comunícate con nuestro equipo de soporte mediante correo electrónico, teléfono o WhatsApp (disponibles en el pie de página) para verificar el estado de tu cuenta.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-auto border-t border-cream-200 bg-white/80 backdrop-blur-sm px-6 py-5">
+                <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                    <div id="footer-copyright" class="font-semibold text-coopnavy-900">© 2026 COPEPLUS R.L.. Todos los derechos reservados.</div>
+                    <div id="footer-support-links" class="flex flex-wrap items-center justify-center gap-4 font-semibold"></div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== FIREBASE + PORTAL SCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Safe storage helpers
+        const memoryStorage = new Map();
+        function safeGetItem(key) {
+            try { return window.localStorage.getItem(key); }
+            catch (_) { return memoryStorage.has(key) ? memoryStorage.get(key) : null; }
+        }
+        function safeSetItem(key, value) {
+            try { window.localStorage.setItem(key, value); }
+            catch (_) { memoryStorage.set(key, String(value)); }
+        }
+        function safeRemoveItem(key) {
+            try { window.localStorage.removeItem(key); }
+            catch (_) { memoryStorage.delete(key); }
+        }
+
+        // Same Firebase config as admin panel
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4s9C3CFJ9HCgFEzXQGa1pHM9kwQ9b6NE",
+            authDomain: "prueba-cooperativa-2728c.firebaseapp.com",
+            projectId: "prueba-cooperativa-2728c",
+            storageBucket: "prueba-cooperativa-2728c.firebasestorage.app",
+            messagingSenderId: "400367236596",
+            appId: "1:400367236596:web:8548f08dc65030e33035a1",
+            measurementId: "G-T69V28B3G2"
+        };
+
+        let db = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+        } catch (err) {
+            console.error("Error inicializando Firebase:", err);
+        }
+
+        const SESSION_KEY = 'copeglobal_member_session_v1';
+
+        const DEFAULT_CONFIG = {
+            name: 'COPEPLUS R.L.',
+            tagline: 'Impulsando Tu Futuro',
+            email: '',
+            phone: '',
+            whatsapp: '',
+            primaryColor: '#0f2454',
+            accentColor: '#1f8f33',
+            bgTone: '#f1f5f9',
+            radius: 'rounded-3xl',
+            heroTitle: '¡Hola, Asociado!',
+            heroMessage: 'Accede a tus saldos, movimientos y agenda tus citas de forma rápida y segura.',
+            footerText: '© 2026 COPEPLUS R.L.. Todos los derechos reservados.',
+            ribbon: { enabled: false, text: '', color: '#1f8f33' },
+            maintenance: { enabled: false, message: 'Estamos realizando mejoras en el portal. Volvemos pronto.' },
+            sections: { announcements: true, quickActions: true, loans: true, faq: true, chart: true, branches: true }
+        };
+
+        let config = { ...DEFAULT_CONFIG };
+        let announcements = [];
+        let appointments = [];
+        let members = [];
+        let branches = [];
+        let currentMember = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateConnectionStatus();
+            bindNavigation();
+            bindForms();
+            setDefaultAppointmentDate();
+
+            if (db) {
+                subscribeToFirestore();
+            }
+
+            checkSession();
+        });
+
+        function setDefaultAppointmentDate() {
+            const el = document.getElementById('apt-date');
+            if (el) {
+                const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+                el.value = tomorrow;
+                el.min = new Date().toISOString().split('T')[0];
+            }
+        }
+
+        function updateConnectionStatus() {
+            const badge = document.getElementById('sidebar-status-badge');
+            const dot = document.getElementById('mobile-firebase-dot');
+            if (db) {
+                if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-coopgreen-400 animate-pulse"></span> En Línea';
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-coopgreen-400';
+            } else {
+                if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Modo Local';
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+            }
+        }
+
+        function subscribeToFirestore() {
+            onSnapshot(doc(db, 'config', 'portal'), (snap) => {
+                if (snap.exists()) {
+                    config = { ...DEFAULT_CONFIG, ...snap.data() };
+                    applyConfig();
+                }
+            }, (err) => console.warn('Snapshot config error:', err));
+
+            onSnapshot(collection(db, 'announcements'), (snap) => {
+                announcements = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                renderAnnouncements();
+            }, (err) => console.warn('Snapshot announcements error:', err));
+
+            onSnapshot(collection(db, 'appointments'), (snap) => {
+                appointments = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                renderMemberAppointments();
+            }, (err) => console.warn('Snapshot appointments error:', err));
+
+            onSnapshot(collection(db, 'members'), (snap) => {
+                members = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                if (currentMember) {
+                    const updated = members.find(m => String(m.email || '').toLowerCase() === String(currentMember.email || '').toLowerCase());
+                    if (updated) {
+                        if (updated.status === 'Suspendido') {
+                            memberLogout();
+                            showToast('Tu cuenta ha sido suspendida. Contacta a soporte.', 'error');
+                            return;
+                        }
+                        currentMember = updated;
+                        safeSetItem(SESSION_KEY, JSON.stringify(currentMember));
+                        renderMemberData();
+                    }
+                }
+            }, (err) => console.warn('Snapshot members error:', err));
+
+            onSnapshot(collection(db, 'branches'), (snap) => {
+                branches = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                renderBranches();
+                populateBranchSelect();
+            }, (err) => console.warn('Snapshot branches error:', err));
+        }
+
+        function applyConfig() {
+            const brand = config.name || 'COPEPLUS R.L.';
+            document.title = `${brand} | Portal del Asociado`;
+            document.getElementById('sidebar-brand-name').textContent = brand;
+            document.getElementById('mobile-brand-name').textContent = brand;
+            document.getElementById('maint-brand-name').textContent = brand;
+            document.getElementById('hero-tagline').textContent = config.tagline || 'Impulsando Tu Futuro';
+            document.getElementById('hero-title').textContent = config.heroTitle || '¡Hola, Asociado!';
+            document.getElementById('hero-message').textContent = config.heroMessage || '';
+            document.getElementById('footer-copyright').textContent = config.footerText || `© 2026 ${brand}. Todos los derechos reservados.`;
+
+            // Colors & Theme
+            document.getElementById('portal-body').style.background = config.bgTone || '#f1f5f9';
+            const hero = document.getElementById('hero-banner');
+            hero.style.backgroundColor = config.primaryColor || '#0f2454';
+            hero.className = `${config.radius || 'rounded-3xl'} p-6 sm:p-8 lg:p-10 text-white shadow-3d-navy relative overflow-hidden transition-all`;
+            document.getElementById('hero-accent-stripe').style.backgroundColor = config.accentColor || '#1f8f33';
+            document.getElementById('hero-cta-btn').style.backgroundColor = config.accentColor || '#1f8f33';
+
+            // Ribbon
+            const rib = config.ribbon || {};
+            const ribEl = document.getElementById('global-ribbon');
+            ribEl.classList.toggle('hidden', !rib.enabled || !rib.text);
+            ribEl.textContent = rib.text || '';
+            ribEl.style.backgroundColor = rib.color || '#1f8f33';
+
+            // Maintenance Mode
+            const mnt = config.maintenance || {};
+            document.getElementById('maintenance-screen').classList.toggle('hidden', !mnt.enabled);
+            document.getElementById('maintenance-message').textContent = mnt.message || 'Estamos realizando mejoras en el portal. Volvemos pronto.';
+
+            // Section visibility
+            const sec = config.sections || {};
+            document.getElementById('section-announcements').classList.toggle('hidden', sec.announcements === false);
+            document.getElementById('section-quickactions').classList.toggle('hidden', sec.quickActions === false);
+            document.getElementById('card-loans').classList.toggle('hidden', sec.loans === false);
+            document.getElementById('section-chart').classList.toggle('hidden', sec.chart === false);
+
+            // Support Links
+            const links = [];
+            if (config.email) links.push(`<a href="mailto:${config.email}" class="hover:text-coopgreen-600 flex items-center gap-1.5"><i class="fa-regular fa-envelope"></i> ${config.email}</a>`);
+            if (config.phone) links.push(`<a href="tel:${config.phone}" class="hover:text-coopgreen-600 flex items-center gap-1.5"><i class="fa-solid fa-phone"></i> ${config.phone}</a>`);
+            if (config.whatsapp) {
+                const waUrl = `https://wa.me/${config.whatsapp.replace(/\D/g, '')}`;
+                links.push(`<a href="${waUrl}" target="_blank" rel="noopener" class="text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>`);
+                document.getElementById('quick-whatsapp-link').href = waUrl;
+            } else {
+                document.getElementById('quick-whatsapp-link').href = '#';
+            }
+            const htmlLinks = links.join('');
+            document.getElementById('footer-support-links').innerHTML = htmlLinks;
+            document.getElementById('maint-support-links').innerHTML = htmlLinks;
+        }
+
+        function checkSession() {
+            const raw = safeGetItem(SESSION_KEY);
+            if (!raw) return;
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.email) {
+                    enterPortal(parsed);
+                }
+            } catch (_) {}
+        }
+
+        function enterPortal(member) {
+            currentMember = member;
+            document.getElementById('member-login-screen').classList.add('hidden');
+            document.getElementById('member-shell').classList.remove('hidden');
+            renderMemberData();
+            renderAnnouncements();
+            renderMemberAppointments();
+            renderBranches();
+            populateBranchSelect();
+            applyConfig();
+            navigateTo('home');
+        }
+
+        function memberLogout() {
+            currentMember = null;
+            safeRemoveItem(SESSION_KEY);
+            document.getElementById('member-shell').classList.add('hidden');
+            document.getElementById('member-login-screen').classList.remove('hidden');
+            showToast('Sesión cerrada correctamente.');
+        }
+
+        function bindNavigation() {
+            document.querySelectorAll('.member-nav-link, .member-nav-mobile').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    navigateTo(btn.getAttribute('data-view'));
+                    document.getElementById('mobile-drawer').classList.add('hidden');
+                });
+            });
+        }
+
+        function navigateTo(viewId) {
+            document.querySelectorAll('.member-view').forEach(v => v.classList.add('hidden'));
+            const el = document.getElementById(`view-${viewId}`);
+            if (el) el.classList.remove('hidden');
+
+            document.querySelectorAll('.member-nav-link').forEach(link => {
+                const active = link.getAttribute('data-view') === viewId;
+                link.classList.toggle('bg-coopgreen-600', active);
+                link.classList.toggle('text-white', active);
+                link.classList.toggle('shadow-md', active);
+                link.classList.toggle('text-blue-100/80', !active);
+            });
+            document.querySelectorAll('.member-nav-mobile').forEach(link => {
+                const active = link.getAttribute('data-view') === viewId;
+                link.classList.toggle('bg-coopgreen-600', active);
+                link.classList.toggle('text-white', active);
+                link.classList.toggle('text-blue-100/80', !active);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileDrawer() {
+            document.getElementById('mobile-drawer').classList.toggle('hidden');
+        }
+
+        function bindForms() {
+            document.getElementById('member-login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('member-email-input').value.trim().toLowerCase();
+                const err = document.getElementById('member-login-error');
+                const errText = document.getElementById('member-login-error-text');
+
+                if (!email) {
+                    errText.textContent = 'Por favor ingresa un correo electrónico.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
+                // If members collection has records, validate strictly
+                if (members.length > 0) {
+                    const found = members.find(m => String(m.email || '').trim().toLowerCase() === email);
+                    if (!found) {
+                        errText.textContent = 'Este correo no se encuentra registrado como asociado.';
+                        err.classList.remove('hidden');
+                        return;
+                    }
+                    if (found.status === 'Suspendido') {
+                        errText.textContent = 'Tu cuenta se encuentra suspendida. Contacta a soporte.';
+                        err.classList.remove('hidden');
+                        return;
+                    }
+                    err.classList.add('hidden');
+                    safeSetItem(SESSION_KEY, JSON.stringify(found));
+                    enterPortal(found);
+                    showToast(`¡Bienvenido, ${found.name}!`);
+                } else {
+                    // Demo preview fallback when collection is empty
+                    const demoMember = {
+                        name: email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+                        email,
+                        account: '004-00001',
+                        savings: 12500.00,
+                        contrib: 4200.00,
+                        loan: 8500.00,
+                        status: 'Activo'
+                    };
+                    err.classList.add('hidden');
+                    safeSetItem(SESSION_KEY, JSON.stringify(demoMember));
+                    enterPortal(demoMember);
+                    showToast('Ingresaste en modo vista previa.');
+                }
+            });
+
+            document.getElementById('apt-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentMember) return;
+                const payload = {
+                    folio: 'CP-' + Math.floor(10000 + Math.random() * 89999),
+                    email: currentMember.email,
+                    type: document.getElementById('apt-type').value,
+                    branch: document.getElementById('apt-branch').value,
+                    date: document.getElementById('apt-date').value,
+                    time: document.getElementById('apt-time').value,
+                    status: 'Pendiente',
+                    note: ''
+                };
+
+                if (db) {
+                    try {
+                        await addDoc(collection(db, 'appointments'), payload);
+                    } catch (err) {
+                        console.warn('Error guardando cita:', err);
+                        showToast('No se pudo enviar la cita.', 'error');
+                        return;
+                    }
+                } else {
+                    appointments.unshift({ id: String(Date.now()), ...payload });
+                    renderMemberAppointments();
+                }
+                showToast(`Cita solicitada con folio ${payload.folio}.`);
+            });
+        }
+
+        function renderMemberData() {
+            if (!currentMember) return;
+            const fmt = n => `Q ${Number(n || 0).toLocaleString('es-GT', { minimumFractionDigits: 2 })}`;
+            document.getElementById('member-name-display').textContent = currentMember.name || 'Asociado';
+            document.getElementById('member-email-display').textContent = currentMember.email || '';
+            document.getElementById('member-avatar').textContent = (currentMember.name || currentMember.email || 'A').charAt(0).toUpperCase();
+            document.getElementById('hero-account-badge').textContent = `Cuenta: #${currentMember.account || '—'}`;
+            document.getElementById('bal-savings').textContent = fmt(currentMember.savings);
+            document.getElementById('bal-contrib').textContent = fmt(currentMember.contrib);
+            document.getElementById('bal-loan').textContent = fmt(currentMember.loan);
+
+            const s = Number(currentMember.savings || 0);
+            const c = Number(currentMember.contrib || 0);
+            const l = Number(currentMember.loan || 0);
+            const max = Math.max(s, c, l, 1);
+
+            document.getElementById('savings-chart-container').innerHTML = [
+                { label: 'Ahorro Disponible', val: s, color: 'bg-coopgreen-600' },
+                { label: 'Aportaciones', val: c, color: 'bg-coopnavy-800' },
+                { label: 'Préstamo Activo', val: l, color: 'bg-amber-500' }
+            ].map(item => `
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span class="font-bold text-coopnavy-900">${item.label}</span>
+                        <span class="font-extrabold text-coopnavy-900">${fmt(item.val)}</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-cream-100 overflow-hidden">
+                        <div class="h-full rounded-full ${item.color} transition-all duration-500" style="width:${(item.val / max) * 100}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAnnouncements() {
+            const container = document.getElementById('announcements-list');
+            const active = announcements.filter(a => a.active !== false);
+            if (active.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 border border-dashed border-cream-300 text-center text-xs text-slate-500">No hay anuncios publicados por el momento.</div>`;
+                return;
+            }
+            container.innerHTML = active.map(a => {
+                const catColor = a.category === 'Promoción' ? 'bg-amber-50 text-amber-700' : a.category === 'Evento' ? 'bg-coopnavy-50 text-coopnavy-800' : 'bg-coopgreen-50 text-coopgreen-700';
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${catColor}">${a.category || 'Aviso'}</span>
+                                <span class="text-[11px] text-slate-400">${a.date || ''}</span>
+                            </div>
+                            <h3 class="text-sm font-extrabold text-coopnavy-900">${a.title}</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${a.message}</p>
+                        </div>
+                        ${a.cta ? `<button onclick="navigateTo('appointments')" class="self-start px-3.5 py-1.5 rounded-xl bg-coopgreen-600 hover:bg-coopgreen-700 text-white text-[11px] font-bold transition-all">${a.cta}</button>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMemberAppointments() {
+            const list = document.getElementById('member-apt-list');
+            if (!currentMember) return;
+            const mine = appointments.filter(a => String(a.email || '').toLowerCase() === String(currentMember.email || '').toLowerCase());
+            if (mine.length === 0) {
+                list.innerHTML = `<div class="p-8 text-center bg-cream-50/70 rounded-2xl border border-dashed border-cream-300 text-xs text-slate-500">Aún no tienes citas registradas.</div>`;
+                return;
+            }
+            const badge = s => ({
+                Pendiente: 'bg-amber-50 text-amber-700',
+                Confirmada: 'bg-coopgreen-50 text-coopgreen-700',
+                Completada: 'bg-coopnavy-50 text-coopnavy-800',
+                Cancelada: 'bg-rose-50 text-rose-700'
+            }[s] || 'bg-slate-100 text-slate-600');
+
+            list.innerHTML = mine.map(a => `
+                <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-extrabold text-xs text-coopnavy-900">${a.folio}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge(a.status)}">${a.status}</span>
+                        </div>
+                        <div class="text-xs font-bold text-coopnavy-900 mt-1">${a.type}</div>
+                        <div class="text-[11px] text-slate-500"><i class="fa-solid fa-location-dot text-coopgreen-600 mr-1"></i>${a.branch} • ${a.date} (${a.time})</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function populateBranchSelect() {
+            const sel = document.getElementById('apt-branch');
+            if (!sel) return;
+            if (branches.length === 0) {
+                sel.innerHTML = `<option value="Agencia Central">Agencia Central</option>`;
+                return;
+            }
+            sel.innerHTML = branches.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
+        }
+
+        function renderBranches() {
+            const list = document.getElementById('branches-list');
+            if (branches.length === 0) {
+                list.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 border border-dashed border-cream-300 text-center text-xs text-slate-500">No hay sucursales registradas todavía.</div>`;
+                return;
+            }
+            list.innerHTML = branches.map(b => `
+                <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-2">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <div class="w-9 h-9 rounded-xl bg-coopgreen-50 text-coopgreen-600 flex items-center justify-center"><i class="fa-solid fa-building-columns"></i></div>
+                        <h3 class="text-sm font-extrabold text-coopnavy-900">${b.name}</h3>
+                    </div>
+                    <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-coopgreen-600 w-4"></i> ${b.address}</p>
+                    <p class="text-xs text-slate-600"><i class="fa-solid fa-clock text-coopgreen-600 w-4"></i> ${b.schedule}</p>
+                    <p class="text-xs text-slate-600"><i class="fa-solid fa-phone text-coopgreen-600 w-4"></i> ${b.phone}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(idx) {
+            const body = document.getElementById(`faq-body-${idx}`);
+            const icon = document.getElementById(`faq-icon-${idx}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `${type === 'error' ? 'bg-rose-600' : 'bg-coopnavy-900'} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 fade-in pointer-events-auto border border-white/10`;
+            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-coopgreen-400'}"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3200);
+        }
+
+        window.navigateTo = navigateTo;
+        window.toggleMobileDrawer = toggleMobileDrawer;
+        window.memberLogout = memberLogout;
+        window.toggleFaq = toggleFaq;
+    </script>
+</body>
+</html>
